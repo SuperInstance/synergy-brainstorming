@@ -83,3 +83,86 @@ Distilled from real work; each item earned its place by breaking or by working. 
   the 2026-12-26 audit, so toolchain drift is invisible.
 - [ ] docs.rs "built" means a documented lib target exists (coverage
   shown); bin-only crates have no docs until a `lib.rs` lands.
+
+## README STANDARD — textbook chapter (2026-12-27, Casey)
+
+A README is a textbook chapter about the thing, not a progress report on
+the work. It reads the same a year later, to a stranger who was not there.
+Work-in-progress language ("tonight's slice", "not yet", "coming soon",
+"first cut"), hype, and unproven claims are defects, on par with a failing
+test: a wrong theorem in a README is worse than a stub, because a stub
+admits what it does not know. Every number is measured or cited, with the
+measurement named (command, input, device, date) or the citation given.
+Every theorem, invariant, and complexity claim is verified against the
+code — ideally by a test that would fail if the claim were false — before
+it is written down.
+
+Required structure, in this order (sections may merge when a repo is
+genuinely small, but none may be silently absent):
+
+1. **Title + one-line thesis.** The name, then one sentence stating what
+   the thing is and the claim it makes. No marketing adjectives doing the
+   work of a definition.
+2. **Why it exists.** The question it asks, stated as a question. The
+   negative space: what it deliberately is not, what neighbouring tools
+   already cover, and when a reader should use one of those instead.
+   Prior art / uniqueness check belongs here, dated and sourced (registry
+   searched, versions seen), not asserted from memory.
+3. **Theory, with the mathematics properly stated.** Definitions first,
+   then theorems/invariants, then proofs or proof sketches *where they
+   are true*. State conventions exactly (signs, indexing, normalisation,
+   edge cases: empty input, zero, overflow). Distinguish what is proved
+   exhaustively (finite case split — say how many cases), what is tested
+   on a sweep (say the range), and what is merely believed (label it, or
+   delete it). Notation is defined before use; a symbol that means two
+   things in two sections is a bug.
+4. **Worked examples with real measured numbers.** At least one example a
+   reader can check by hand, and the proving-ground numbers: deterministic
+   checksums/counts identical across devices, rates labelled single-run
+   with device and input size. Examples in the README compile and run —
+   doctests (`#[doc = include_str!("../README.md")]` or equivalent) or an
+   `examples/` file the README quotes verbatim. An example whose comment
+   disagrees with its code is a failing example.
+5. **API guide.** The public surface, grouped by type/module: what each
+   operation does, its cost, its failure mode (panic vs `Result` vs
+   `Option` — say which, and on what input), and which operations compose.
+   Install snippet with the exact published name and version; the version
+   in the snippet, the manifest, and the registry agree, or the README
+   says plainly that the package is not yet on the registry.
+6. **Honest limitations.** Complexity ceilings, missing operations,
+   platform/`no_std` status, precision and overflow behaviour, security
+   warnings where relevant — stated as facts about the current release,
+   never as a roadmap. "X is O(n·m) schoolbook; there is no division" is
+   a limitation. "Division coming soon" is WIP language: delete it.
+7. **Interconnections.** Sibling repos/crates it composes with, the shared
+   type or format at each handoff, and the map it belongs to (e.g.
+   synergy-brainstorming `COMBINATIONS.md` / `INTERCONNECTIONS.md`).
+   Cross-links are part of the deliverable, not decoration.
+8. **References.** The sources the theory rests on — papers, texts,
+   standards, the originals a parity claim is measured against — with
+   enough detail (author, title, year, version) for a stranger to find
+   them. A claim with no reference and no measurement does not ship.
+
+Code quality is part of the same standard, because the README's claims
+are only as good as the code under them:
+
+- [ ] `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`,
+  `cargo test --all-targets` (plus doctests) clean before publish.
+- [ ] Rustdoc on every public item (`#![warn(missing_docs)]` or stricter);
+  panics, errors, and complexity documented per function, not just in the
+  README.
+- [ ] No `unwrap`/`expect` in library paths; fallible operations return a
+  named error type (`std::error::Error`), and error variants say what
+  actually went wrong (an "empty" error for insufficient bytes is a lie
+  the type system was asked to tell).
+- [ ] Invariant tests pin every theorem the README states: exhaustive
+  where the domain is finite, sweeps with named ranges where it is not,
+  regression tests at input extremes.
+- [ ] Counts and versions quoted in prose (family sizes, dependency
+  counts, checksums) are re-derived at edit time, not copied from an
+  older draft — stale counts are WIP language in numeric form.
+
+First application: `trit-algebra` 0.1.1 (2026-12-27) — textbook README,
+doctested examples, invariant tests for each stated theorem, `unwrap`-free
+library paths, checked (`Option`-returning) vector operations alongside
+the panicking ones.
