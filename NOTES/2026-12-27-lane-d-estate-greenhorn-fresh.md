@@ -27,7 +27,7 @@ crates.io — sequencer pace decides; registry-verify is its job.
   evaluation → NSGA-II elitist rank/crowding, spaces separated;
   γ+η=C README fiction cut.
 - **tropical-algebra → crate `tropical-semiring`** (#7) c2b3b16 +
-  703b0d2 CI clippy, 14 tests. crates.io name `tropical-algebra`
+  f8e292c CI clippy, 14 tests. crates.io name `tropical-algebra`
   belongs to another author, hence rename. Bugs: README called
   nonexistent `m.multiply()`; acyclic eigenvalue returned 0.0 (now
   −∞); "eigenvector" satisfied no equation → Kleene-star critical
