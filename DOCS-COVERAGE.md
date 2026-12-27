@@ -52,7 +52,7 @@ plato freeze (89) evidently counted unpublished repos.
 | Family | Total (freeze) | Done | Remaining |
 |---|---:|---:|---:|
 | ternary | 84 | 0 | 84 |
-| lau | 99 | 29 | 70 |
+| lau | 99 | 30 | 69 |
 | plato | 61 | 19 | 42 |
 | flux | 35 | 16 | 19 |
 | conservation | 28 | 2 | 26 |
@@ -143,6 +143,7 @@ NOTES/2026-12-27-textbook-slice6-lane-a.md.
 | 2026-12-27 | lau-kahler-geometry | 0.1.1 | lau | slice 8 |
 | 2026-12-27 | lau-gravity-field | 0.1.1 | lau | slice 8 |
 | 2026-12-27 | lau-categorical-homotopy | 0.1.1 | lau | slice 8 |
+| 2026-12-27 | lau-singular-spde | 0.1.2 | lau | slice 8 |
 
 ## Method note
 

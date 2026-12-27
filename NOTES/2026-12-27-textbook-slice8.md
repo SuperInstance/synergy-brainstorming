@@ -85,6 +85,12 @@ Secret scan of the diff: no key/token/credential patterns. Pushed to GitHub
 (`master`), enqueued as
 `("lau-free-probability","0.1.1","lane-textbook-slice8-20261227/lau-free-probability")`.
 
+**0.1.2 follow-up.** The 0.1.1 README still carried three wrong numbers in the
+Marchenko-Pastur section: the free-cumulant power, the Cauchy-transform
+discriminant and the moment series. A published README that states a wrong
+number is not left as it is, so the corrections went out as 0.1.2 with the
+same gates re-run. Published and registry-verified; the ledger records 0.1.2.
+
 ## lau-derived-topos 0.1.0 -> 0.1.1
 
 Done by a worker agent, reviewed and re-gated by the lane lead.
@@ -180,8 +186,60 @@ Gates re-run by the lane lead: fmt clean, clippy `-D warnings` clean, 81 unit
 clean. Secret scan clean. Pushed and enqueued as
 `("lau-categorical-homotopy","0.1.1", ...)`.
 
+## lau-singular-spde 0.1.0 -> 0.1.2
+
+Worker agent; reviewed and re-gated by the lane lead.
+
+Errors corrected in the code: the one-loop mass counter-term of
+`Phi4Renormalization::compute` carried the ultraviolet power
+`Lambda^(2(D-2))` instead of the tadpole power `Lambda^(D-2)`, because the
+factor was counted twice; `FixedPoint::gaussian(d)` panicked with an integer
+underflow for `d > 4` and `FixedPoint::kpz(d)` for `d > 2`, both now compute in
+`f64`; `discrete_laplacian` did not annihilate constant vectors on the
+degenerate grids `n = 1` and `n = 2` (the two periodic neighbours were
+assigned instead of added), and now is the periodic centred-difference
+operator on every grid; `WickProduct::evaluate` returned `NaN` for orders five
+and above at zero variance and now returns the `sigma -> 0` limit `u^n`;
+`rescale` panicked with an integer underflow on an empty input vector.
+
+The README also documents, as heuristics rather than textbook constructions,
+that the one-loop counter-term rule is not BPHZ, that the Hoelder losses are
+hard-coded, and that the KPZ and Tracy-Widom constants are tabulated. The
+`is_critical` / `correlation_length` pair is labelled a scaling placeholder
+with the critical mass `-coupling / 2`, not the Ising value.
+
+Gates re-run by the lane lead: fmt clean, clippy `-D warnings` clean, 126 unit
++ 47 invariant tests passing, 8 doctests passing, rustdoc `-D warnings` clean.
+Secret scan clean. Pushed.
+
+**Registry rejection and the 0.1.2 follow-up.** The 0.1.1 upload was rejected
+by crates.io: `"regularity-structures" is an invalid keyword (keywords must
+have less than 20 characters)`. The keyword is 21 characters. The published
+0.1.0 carried `regularity`, so the manifest had drifted. The keyword was
+restored to `regularity` and the release moved to 0.1.2; no library behaviour
+changed between the two attempts, and the CHANGELOG says so. The sequencer
+records a failed version in its own state and does not retry it, and its state
+file was left untouched on purpose, so the fix had to go out as a new version
+rather than a retry of 0.1.1. Enqueued as
+`("lau-singular-spde","0.1.2", ...)`, published and registry-verified
+(`registry_verify=OK`).
+
 ## Remaining in this slice
 
-- lau-singular-spde is in flight with a worker agent; it will be reviewed,
-  re-gated, secret-scanned, pushed and enqueued the same way, and the
-  DOCS-COVERAGE ledger updated only for crates that are actually enqueued.
+None. All six claimed crates are finished, pushed, published and
+registry-verified, and each is recorded in the DOCS-COVERAGE ledger.
+
+## Summary
+
+| Crate | Published version | Registry |
+|---|---|---|
+| lau-free-probability | 0.1.2 | `registry_verify=OK` |
+| lau-kahler-geometry | 0.1.1 | `registry_verify=OK` |
+| lau-derived-topos | 0.1.1 | `registry_verify=OK` |
+| lau-categorical-homotopy | 0.1.1 | `registry_verify=OK` |
+| lau-gravity-field | 0.1.1 | `registry_verify=OK` |
+| lau-singular-spde | 0.1.2 | `registry_verify=OK` |
+
+Every crate above was published by the Lane A sequencer, never by this lane.
+The lau family row in DOCS-COVERAGE.md moves from 29 done / 70 remaining to
+30 done / 69 remaining. No crate was blocked in this slice.
