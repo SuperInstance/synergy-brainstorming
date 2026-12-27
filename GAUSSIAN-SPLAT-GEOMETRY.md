@@ -103,3 +103,6 @@ Kerbl et al. 2023 (3DGS); Neo (arXiv:2511.12930); axis-oriented rasterization
 (arXiv:2506.07069); NSVQ compression (arXiv:2504.03059, 45× at ~0 dB);
 Faster-GS; Compact-3DGS / GS² / POP / memory-bounded 3DGS surveys;
 Conway & Sloane lattice second moments (G(A₂)=5/(36√3)).
+
+---
+Synergy update 2026-12-27: woven with the other splat lanes in [SPLAT-WEAVE.md](SPLAT-WEAVE.md) — near-additive +2.37 dB at equal bytes/updates, snap certificate breaks under budget, t-minus score needs its sigma^2 factor.

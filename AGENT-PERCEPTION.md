@@ -178,3 +178,6 @@ checks at snaps, not inside deadbands. See CONSTRAINT-NATIVE-QWEN.md §14.
   updated from observed flip rate — is the obvious next mechanism.
 - The simulation's world flips regimes; real worlds drift, trend, and
   lie. The mechanics transfer; the exact numbers do not.
+
+---
+Synergy update 2026-12-27: woven with the other splat lanes in [SPLAT-WEAVE.md](SPLAT-WEAVE.md) — near-additive +2.37 dB at equal bytes/updates, snap certificate breaks under budget, t-minus score needs its sigma^2 factor.

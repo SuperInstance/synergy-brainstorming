@@ -58,3 +58,6 @@ Simulation, deterministic seeds, 5 seeds, budgets 1/2/5/10 Hz against 100 Hz gro
 - Multi-axis snap: lattice in orientation space (which constraint surfaces in SO(3)?) — the 1D results don't automatically lift.
 - Optimal δ,h under measured noise spectra rather than in-sample tuning.
 - Crossing-time coding gains quantified against entropy-codec.
+
+---
+Synergy update 2026-12-27: woven with the other splat lanes in [SPLAT-WEAVE.md](SPLAT-WEAVE.md) — near-additive +2.37 dB at equal bytes/updates, snap certificate breaks under budget, t-minus score needs its sigma^2 factor.
