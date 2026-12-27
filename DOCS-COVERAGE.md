@@ -52,9 +52,9 @@ plato freeze (89) evidently counted unpublished repos.
 | Family | Total (freeze) | Done | Remaining |
 |---|---:|---:|---:|
 | ternary | 84 | 0 | 84 |
-| lau | 99 | 2 | 97 |
-| plato | 60 | 2 | 58 |
-| flux | 35 | 3 | 32 |
+| lau | 99 | 8 | 91 |
+| plato | 60 | 7 | 53 |
+| flux | 35 | 6 | 29 |
 | conservation | 28 | 2 | 26 |
 | si- | 12 | 3 | 9 |
 | spectral- | 8 | 0 | 8 |
@@ -83,6 +83,21 @@ done; they are recorded in the ledger without changing the family table.
 | 2026-12-27 | flux-lucid | 0.4.1 | flux | textbook-lpf |
 | 2026-12-27 | flux-ast | 0.1.2 | flux | textbook-lpf |
 
+| 2026-12-27 | lau-information-theory | 0.1.1 | lau | lane B lpf3 |
+| 2026-12-27 | lau-probability-theory | 0.1.1 | lau | lane B lpf3 |
+| 2026-12-27 | lau-matrix-analysis | 0.2.1 | lau | lane B lpf3 |
+| 2026-12-27 | lau-chaos-theory | 0.1.1 | lau | lane B lpf3 |
+| 2026-12-27 | lau-signal-processing | 0.1.1 | lau | lane B lpf3 |
+| 2026-12-27 | lau-approximation-theory | 0.2.2 | lau | lane B lpf3 |
+| 2026-12-27 | plato-deadband | 0.1.2 | plato | lane B lpf3 |
+| 2026-12-27 | plato-trust-beacon | 0.1.1 | plato | lane B lpf3 |
+| 2026-12-27 | plato-tile-validate | 0.2.1 | plato | lane B lpf3 |
+| 2026-12-27 | plato-constraints | 0.2.1 | plato | lane B lpf3 |
+| 2026-12-27 | plato-tile-search | 0.1.2 | plato | lane B lpf3 |
+| 2026-12-27 | flux-compass | 0.1.1 | flux | lane B lpf3 |
+| 2026-12-27 | flux-energy | 0.1.1 | flux | lane B lpf3 |
+| 2026-12-27 | flux-trust | 0.2.1 | flux | lane B lpf3 |
+
 ## Method note
 
 How a lane updates this file:
@@ -107,4 +122,4 @@ How a lane updates this file:
 
 ## Blocked
 
-None recorded yet.
+- flux-census 0.1.1 (lane B lpf3): textbook upgrade pushed to GitHub and enqueued, publish rejected 413 Payload Too Large — repo has no .gitignore, so target/ is packaged. Fix is a /target gitignore (or package exclude) commit; sequencer retry then succeeds. Not recorded as done until registry-verified.
