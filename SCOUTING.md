@@ -54,3 +54,28 @@ Cheapest first wins: #1, #7, #15 (S, pure tables/exactness), #2 (extends
 entropy-codec). Highest novelty / publishable claims: #4, #6, #9, #10.
 Programme core (certificates & honesty): #5, #6, #8, #9, #10, #11 — build
 these as one interlocking family on conservation-core, not eleven islands.
+
+## Second scout lane: certified/exact/typed composition layer
+
+Headline: in sheaf/spectral/conservation/Eisenstein niches SuperInstance *is*
+most of the ecosystem; scalars are well served (num-rational, malachite,
+petgraph, faer — all float/scalar, no invariants). Gaps are the layer above.
+
+| Gap | Evidence | Size | Proving ground |
+|---|---|---|---|
+| Constraint budgets as linear types (split/merge/spend, compile-time) | budget-context 68 dl; invariant 4,128 dl last **2016**; rest are rate-limiters | M | trybuild compile-fail (double-spend/leak); Σ leaves = root property test |
+| Certified spectral gap / Cheeger bounds | no external cheeger/graph-laplacian hit; float eigensolvers give numbers not certificates | M | Known spectra enclosed exactly; independent checker |
+| Exact integer linear algebra (SNF/HNF, integer kernel, Bareiss) | neco-linear-exact 437 dl; SNF search surfaces only a symbolic CAS | M–L | U·A·V=S parity; Betti numbers vs hand values. Unlocks sheaf ℤ-cohomology + exact Hodge |
+| Sheaf morphisms + exact ℤ-cohomology (torsion) | external `sheaf` 641 dl hierarchy only; rest ours | L | ℤ/2 torsion in H¹; long-exact-sequence parity |
+| Discrete variational/Noether integrators + invariant ledger | cons-laws 18k dl last 2022; noether crate is abstract algebra | M | Kepler 10⁶ steps, invariant drift = 0 exact |
+| Rational rotations SO(2,ℚ)/SO(3,ℚ) + holonomy | pythagorean-hodographs 13k dl last 2023 (splines) | S–M | Closed-loop holonomy = identity exactly |
+| Root lattices Aₙ/Dₙ/E₈ exact quantization + CVP certificates | E8 only buried in vector-DB internals; A₂ ours | M | E8 covering radius on deep holes; brute-force parity |
+| Gaussian/Eisenstein prime factorization (ℤ[i], ℤ[ω] UFD) | gaussiant 14k dl last 2022 | S | Factor–multiply-back parity; norm certificates |
+| Deadband filter as provable primitive (no-chatter guarantee) | hysteresis 10k dl last 2023; pieces exist, composition doesn't | S–M | Adversarial noise: event count ≤ bound, zero chatter |
+| Invariant-typed ledger (balanced-by-construction + Merkle) | crowded but split: hash-chain ≠ accounting types | M | Balance invariant under posting fuzz; replay = same root |
+| Exact combinatorial Hodge/DEC over ℤ | dexterior/cartan-dec are float/manifold | M | Exact reconstruction; harmonic dim = Betti |
+| Stern–Brocot / continued fractions / PSLQ exact | only ours + two micro-crates | S | Best-approximation vs brute force; PSLQ recovers π/e/√2 relations |
+
+Highest leverage: budget linear types, exact integer LA (unlocks sheaf
+ℤ-cohomology + Hodge), certified spectral gap. Cheapest: Gaussian/Eisenstein
+factorization, Stern–Brocot/PSLQ, rational rotations.
