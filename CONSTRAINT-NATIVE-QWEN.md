@@ -425,3 +425,36 @@ documented where the frame cites them, parity/proving-ground tests
 green cross-device, published versions the verifier can pin. Every
 hardening gap in a crate is a hole in refusal-by-construction. This
 doc is the reason; the crates are the mechanism.
+
+## 13. Trace pipeline landed (2026-12-26, Thor)
+
+The §11 deficit \"no training data exists yet; trace generation harness
+is unbuilt\" is closed for v1: **SuperInstance/constraint-traces**
+(https://github.com/SuperInstance/constraint-traces), built and run on
+the Thor (CPU only, GPU untouched).
+
+- Rust generator depending on the published crates: conservation-core,
+  coboundary-core, entropy-codec, flux-vm-core, plato-tile-core,
+  ergodic-transport, by-bearing, which-way (all 0.1.0, ergodic 0.1.1).
+- **2,400 train / 320 eval** SFT traces (messages format), 300+40 per
+  family across 8 families: budget gamma+H=C, spectral gap, entropy/
+  redundancy codec ranking, fuel-bounded FLUX VM, tile pipeline
+  invariants, ergodic mixing/occupation, honest uncertainty
+  (by-bearing + which-way intervals), blow-up refusal.
+- Constraint-first format: [BUDGET/LAW/FLOOR] [INVARIANTS] [DEADBAND]
+  [LEDGER] [TELLS] [CHECK] [ANSWER or ABSTAIN]. ~47% adversarial —
+  correct output is refusal/abstention with a bounded alternative.
+- **Verified only**: every number computed by running crate code, then
+  re-verified by a second route (different crate, closed form,
+  round-trip, replay, simulated-truth-in-interval). Discards counted
+  in data/stats.json (97 train + 13 eval, incl. duplicate prompts;
+  honest-uncertainty discards are mostly interval misses). No prompt
+  repeats across splits; train/eval seed ranges disjoint.
+- API gaps found are documented in that repo README (entropy-codec H1
+  sparse-pair bias, coboundary spectral_gap on disconnected graphs,
+  Ledger transfer vs Floor, flux-vm no per-step trace, plato e2e
+  weights summing to 1.10) — hardening list for §12.
+- Still open from §11: grammar/budget-checked decoding, base download,
+  LoRA fit, freecps checker interface, eval thresholds. The traces
+  record family/seed/adversarial/verified metadata; frame schema
+  versioning is still to add before training runs multiply.
