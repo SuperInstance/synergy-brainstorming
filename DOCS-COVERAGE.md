@@ -76,7 +76,6 @@ done; they are recorded in the ledger without changing the family table.
 | 2026-12-27 | edge-conservation | 0.2.2 | conservation | slice D |
 | 2026-12-27 | ergodic-transport | 0.1.3 | — | slice D |
 | 2026-12-27 | west-african-math | 0.1.3 | — | slice D |
-
 | 2026-12-27 | lau-category-theory | 0.2.2 | lau | textbook-lpf |
 | 2026-12-27 | lau-information-geometry | 0.2.2 | lau | textbook-lpf |
 | 2026-12-27 | plato-deploy-policy | 0.2.1 | plato | textbook-lpf |
