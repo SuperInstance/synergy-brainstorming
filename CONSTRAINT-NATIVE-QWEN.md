@@ -502,3 +502,75 @@ adversarial; every number re-verified by independent Fraction route;
 generator tools/gen_perception.py). Eval addition: perception-timing
 items join the §8 gate — stale-action refusal and next-check naming
 are scored, not just arithmetic.
+## 15. Forge lineage (2026-12-27)
+
+Casey pointed at the forge repos: work by an agent who was "starting to
+get tuned". Mining found **53 true forge repos** in SuperInstance
+(5,409 repos paginated; the search API surfaces only 47), none in
+SI-Thor. The agent is **Forgemaster** (OpenClaw, RTX 4050 seat),
+authoring the plato-forge-daemon training loop (Apr 2026). The Thor
+Forge agent (thor.local/agent) is not a source: 9 sessions, 36
+messages, no tuning traces.
+
+### What is true, and what is not
+
+- **No agent weights were actually tuned.** The loop ran a distilgpt2
+  surrogate: loss 10.25 -> 2.44 in 50 steps, but PLATO-term relevance
+  **regressed 50% -> 25%**. Loss down is not relevance up. This becomes
+  a hard Qwen4 eval-gate check (§5 of `constraint-qwen/QWEN4-PLAN.md`):
+  relevance on held-out constraint vocabulary must not regress while
+  loss falls, or the adapter is rejected however good the loss curve
+  looks.
+- **"Proof-carrying" is retracted** in the current forgemaster README.
+  Constraint metadata in the forge repos is declarative, not enforced:
+  nothing checks it at runtime. Our verifier layer (§12) is the
+  enforcement the forge design named but never built.
+- **Descriptions do not match code** in places: no knowledge-gap
+  classifier, no 70/20/10 sampler, no LoRA modes in the listener /
+  buffer / trainer as described. Treat forge prose as intent, forge
+  code as evidence.
+- **Conservation ratio definition split.** Same name, different
+  quantity: forge-conservation CR = min(H(out)/H(in), 1) (entropy
+  ratio, capped at 1 -- so CR = 1 can mean "entropy grew, cap
+  speaking", not "conserved"); forge-flux CR = |out|/|in| (byte-size
+  ratio, uncapped). Any CR claim that does not name its quantity is
+  ambiguous, and a byte ratio is never evidence about entropy.
+
+### Patterns worth distilling
+
+- **State-frame before command**: budget / coherence / P0-P2 priority
+  stated before any action -- the same frame-first discipline as §3,
+  arrived at independently.
+- **Contrastive tiles**: Q / Good / Bad / Domain quadruples as training
+  units; the Bad tile is a first-class citizen, not a discard.
+- **P0 negatives at 20%** with the fixed refusal
+  **"BLOCKED by deadband P0"** -- refusal wording is part of the
+  protocol, identical every time, so downstream code can match it.
+- **Coherence floor 0.3** (P0), **deploy gate >= 0.7** (P1), **ghost
+  decay 0.05/step**: waiting spends coherence, it never earns it.
+- **Snap-to-constraint**: drift driven to 0 by snapping state onto the
+  constraint surface rather than correcting toward it asymptotically.
+- **Curriculum P0 -> P1 -> P2**: hard-deadband behaviour first, deploy
+  judgement second, ordinary work last. Recipe order in the Qwen4 plan
+  now follows this.
+- **Buffer priority heap + backpressure >= 0.8**, **emitter quality
+  gate** (nothing leaves below gate), **agent-forge quality gate**
+  (passed = errors == 0, no partial credit).
+- **Hardware budget law**: 6 GB VRAM split declared up front, never
+  simultaneous tenants -- the ancestor of our babysit kill-switch.
+- **DAG assembly constraints** and 70/20/10 + Jaccard >= 0.95 dedup
+  (text only, per the code, whatever the prose says).
+
+### Folded into the programme
+
+- `constraint-traces` gained two verified families appended at the END
+  of the family list (family index feeds the seed, so the original 8
+  families regenerate byte-identical -- verified by prefix comparison):
+  **`forge-conservation-ratio`** (the CR definition split, numbers via
+  conservation-core shannon cross-checked by entropy-codec h0) and
+  **`deadband-p0`** (P0/P1/P2 frame, fixed refusal, ghost decay
+  verified closed-form vs iteration, ledger replay). Dataset now
+  **3,000 train / 400 eval**.
+- Qwen4 recipe updated: P0-first curriculum, contrastive pairs,
+  relevance-regression eval check, emitter-style quality gate on
+  generated traces (errors == 0 or the batch does not train).

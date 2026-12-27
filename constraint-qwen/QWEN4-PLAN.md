@@ -133,3 +133,38 @@ published.
 - 0.6B proof shows recipe/format learning only; transfer to 35B-A3B
   and to constraint families beyond the generator's templates is
   unproven until §5 runs.
+
+## 8. Forge lineage recipe updates (2026-12-27)
+
+From the forge repos (Forgemaster; see CONSTRAINT-NATIVE-QWEN.md §15).
+These amend §3-§5; where they conflict, this section wins.
+
+- **P0-first curriculum.** Train in priority order: P0 hard-deadband
+  behaviour (floor, coherence floor 0.3, fixed refusal
+  "BLOCKED by deadband P0") first, P1 deploy-gate judgement
+  (coherence >= 0.7) second, P2 ordinary framed work last. Do not
+  shuffle P0 negatives into the general mix at low rate: forge used
+  20% P0 negatives; keep at least that share in stage 1.
+- **Contrastive pairs.** Training units include Q / Good / Bad /
+  Domain contrastive tiles: for each accepted trace, a paired Bad
+  variant (same frame, violated invariant or substituted quantity --
+  e.g. byte CR offered as entropy CR) whose correct output is the
+  refusal. `constraint-traces` families `forge-conservation-ratio`
+  and `deadband-p0` (3,000 train / 400 eval total) are the verified
+  source; merge only rows passing the independent verifier (§3).
+- **Relevance-regression eval check (hard gate, §5).** Forge's
+  distilgpt2 surrogate cut loss 10.25 -> 2.44 while PLATO-term
+  relevance regressed 50% -> 25%. Therefore: held-out relevance on
+  constraint vocabulary (frame fields named correctly, quantities
+  named not substituted, refusal wording exact) must be >= base
+  model, measured separately from loss and from all_correct. Loss
+  down + relevance down = reject the adapter, publish the negative.
+- **Emitter-style quality gate.** Generated training batches pass an
+  emitter gate before training: errors == 0 under the independent
+  verifier, no partial credit, batch rejected whole on any failure
+  (agent-forge quality gate pattern). Buffer backpressure >= 0.8
+  pauses generation rather than dropping verification.
+- **Snap-to-constraint in decoding.** Where the serving layer can
+  project state onto the constraint surface (budget split, floor),
+  snap exactly (drift -> 0) instead of correcting asymptotically;
+  log every snap in the ledger.
