@@ -113,7 +113,7 @@ from the originals' documented programs; identical checksums on
 ProArt x86_64 (556.8M instr/s) and Thor aarch64 (316.7M instr/s).
 See NOTES/2026-12-26-flux-vm-core.md.
 
-## 5. plato-tile pipeline (25 crates) → one pipeline crate — GLUE→REINVENTION
+## 5. plato-tile pipeline (25 crates) → `plato-tile-core` — REINVENTION ★ built 2026-12-26
 
 Pieces: plato-tile-{api,batch,cache,cascade,current,dedup,encoder,fountain,
 graph,import,metrics,pipeline,priority,prompt,query,ranker,room-bridge,
@@ -229,7 +229,10 @@ dedup/version a tile? *Unasked:* what is a tile, such that the stages are
 views of one lifecycle rather than 25 formats with bridges between them?
 *Equation:* tile lifecycle as a conserved pipeline — every stage is a
 transform with a declared invariant (identity, provenance, score budget);
-plato-e2e-pipeline-v2 is the shadow of this equation.
+plato-e2e-pipeline-v2 is the shadow of this equation. Built:
+plato-tile-core 0.1.0 — one Tile, stage traits with declared invariants
+(identity conserved, pipeline-enforced), 13 parity tests, identical
+checksum ProArt/Thor. See NOTES/2026-12-26-plato-tile-core.md.
 
 **6. Ternary.** Pieces ask: How do I do X in balanced ternary? — 84 times,
 once per X. *Unasked:* what is Z₃ as a complete arithmetic/geometry, such
