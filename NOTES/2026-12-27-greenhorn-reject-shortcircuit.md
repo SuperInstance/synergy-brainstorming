@@ -40,6 +40,16 @@ exactly one model call, recipe + routed near-miss hint, no PARTIAL fence
 held-out no-match tasks and unchanged matched behaviour; green locally
 and on Thor. Selector accepts both catalog schemas (name/does, id/role).
 
-Remaining: CONTRACT.md for the 8 bricks without one (+ bump + ENQUEUE
-tuples to the ProArt sequencer, never direct publish); flagship tree
-restoration (owning lane); threshold band held-out test.
+CONTRACT.md gap closed same lane: added to the 8 bricks without one
+(escrow-crdt 0.1.2, seqe-guard 0.1.1, harmonic-entropy 0.1.1,
+gaussian-eisenstein 0.1.2, entropy-estimators 0.1.2,
+bearing-uncertainty 0.1.1, agent-perception 0.1.1,
+obstruction-consensus 0.1.1; spectral-gap-cert already had one),
+cargo test+clippy green on ProArt (fmt fixed in gaussian-eisenstein +
+entropy-estimators, retested), escrow-crdt + obstruction-consensus also
+cargo-test green on Thor aarch64, all pushed public, bumps ENQUEUEd via
+ENQUEUE-greenhorn-reject-20261227.txt (sequencer ingested all 8,
+2026-12-27T17:35Z; no direct publish). Selector pushed: superinstance
+b422403, synergy 0bafc7a.
+Remaining: flagship tree restoration (owning lane); threshold band
+held-out test; ready_for_agent flip decision (owner).
