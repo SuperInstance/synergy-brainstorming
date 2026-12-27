@@ -117,9 +117,71 @@ Gates re-run by the lane lead after the worker's commit: fmt clean, clippy
 clean. Secret scan clean. Pushed and enqueued as
 `("lau-derived-topos","0.1.1","lane-textbook-slice8-20261227/lau-derived-topos")`.
 
+## lau-kahler-geometry 0.1.0 -> 0.1.1
+
+Worker agent; reviewed and re-gated by the lane lead.
+
+Errors corrected in the code: `KahlerEinsteinMetric::new` claimed to verify
+`Ric = λg` and never did (dead branch) — now documented, with an additive
+`verify_einstein_condition`; `satisfies_first_bianchi` claimed the first Bianchi
+identity but is a three-term component sum that the crate's own space form
+fails — relabelled; `hard_lefschetz_is_isomorphism` compares two always-equal
+binomials — relabelled; `holomorphic_bisectional_curvature` ignored its metric
+argument; `real_metric` returns `n×n Re H` rather than an induced Riemannian
+metric; `volume_form` mixed up `det H` and `sqrt|det Ω|`; `from_matrix` panicked
+on a 0×0 matrix. Panicking paths gained additive `try_*` variants
+(`try_to_hermitian_metric`, `try_covariant_derivative`, `try_get`,
+`try_from_curvature`, `try_scalar_curvature`).
+
+Labelled rather than claimed: the crate never differentiates a metric, so
+every curvature it builds is flat or chosen by hand; the space-form tensor is
+a model, not derived curvature; the Hodge/Lefschetz operators are placeholders.
+
+Gates re-run by the lane lead: fmt clean, clippy `-D warnings` clean, 70 unit
++ 20 invariant tests passing, 7 doctests passing, rustdoc `-D warnings` clean.
+The lane lead additionally dropped the crate's unused `serde` dependency
+(patch, non-breaking) and re-ran every gate. Secret scan clean. Pushed and
+enqueued as `("lau-kahler-geometry","0.1.1", ...)`.
+
+## lau-gravity-field 0.1.0 -> 0.1.1
+
+Worker agent; reviewed and re-gated by the lane lead.
+
+Errors corrected in the code: "energy always decreases" is false — the
+forward-Euler step of the graph heat equation is only energy-non-increasing
+when `dt·d_max ≤ 1` (counterexample pinned); "coupling·dt < 1 suffices" was
+insufficient, so `max_weighted_degree` was added; the attractor magnitude is
+`strength/d`, not `strength/d²`, and the guard is a discontinuity; the
+consensus limit is the *unweighted* mean, not a weighted centre of mass;
+`rate_of_change` ignored `room_id` and panicked on backwards timestamps — now
+global and `None` for backwards time; `max_weighted_degree` counted
+connections to missing rooms.
+
+Gates re-run by the lane lead: fmt clean, clippy `-D warnings` clean, 65 unit
++ 30 invariant + 1 contract-example test passing, 11 doctests passing, rustdoc
+`-D warnings` clean. Secret scan clean. Pushed and enqueued as
+`("lau-gravity-field","0.1.1", ...)`.
+
+## lau-categorical-homotopy 0.1.0 -> 0.1.1
+
+Worker agent; reviewed and re-gated by the lane lead.
+
+Errors corrected in the code: `relative()` ignored its subspace; the order of
+`AbelianGroup::zn(0)` was `Some(0)` instead of `None`; `image()` overwrote
+column entries instead of accumulating them; `contractible()` accepted a
+self-loop; `nearest` panicked on `NaN` (now total, with `try_nearest`);
+`SparseMatrix::apply`/`image` could index out of bounds (malformed entries
+are now ignored and the arithmetic saturates through `i128`); the 0.1.0
+README claim `π₁(S¹) = ℤ` was false and was deleted — the crate holds one class per
+base point.
+
+Gates re-run by the lane lead: fmt clean, clippy `-D warnings` clean, 81 unit
++ 32 invariant tests passing, 53 doctests passing, rustdoc `-D warnings`
+clean. Secret scan clean. Pushed and enqueued as
+`("lau-categorical-homotopy","0.1.1", ...)`.
+
 ## Remaining in this slice
 
-- lau-kahler-geometry, lau-categorical-homotopy, lau-singular-spde and
-  lau-gravity-field are in flight with worker agents; each will be reviewed,
+- lau-singular-spde is in flight with a worker agent; it will be reviewed,
   re-gated, secret-scanned, pushed and enqueued the same way, and the
   DOCS-COVERAGE ledger updated only for crates that are actually enqueued.
