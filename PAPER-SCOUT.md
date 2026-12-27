@@ -16,6 +16,6 @@ PyPI/npm: no credentials on ProArt — ports in-repo with tests, noted in README
 ## Scouted, ranked, not yet built
 
 Lane B: PCN-Rec proof-carrying negotiation (arXiv:2601.09771); distributed sparsest cut via eigenvalue estimation (2508.19898); operator-valued free probability inner rank (2308.03667, prestige math); minorized TV-chi2 mixing envelopes (AIRR 2026, verify formulas first); HNF integer-relations lattice (2605.07784, exact small version only).
-Lane A: partial identification via conditional LPs (Ben-Michael 2506.12215, flagship honest-uncertainty); rapid mixing PSD certificate (2504.03406); conserved capacity two-level allocation (2608.07747, Salesforce authors — IP caution); sheaf Laplacian learning (2501.19207); multi-agent submodular coordination MA-OSMA (2502.05028); quasi-uniform designs exact rational (2610.41592, direct-stream subset first); finite free convolutions regularity (2505.15575).
+Lane A: partial identification via conditional LPs (Ben-Michael 2506.12215, flagship honest-uncertainty); **BUILT lane-D: partial-identification-lp (bounds+certificates; inference layer open).** rapid mixing PSD certificate (2504.03406); conserved capacity two-level allocation (2608.07747, Salesforce authors — IP caution); sheaf Laplacian learning (2501.19207); multi-agent submodular coordination MA-OSMA (2502.05028); quasi-uniform designs exact rational (2610.41592, direct-stream subset first); finite free convolutions regularity (2505.15575).
 
 Excluded, code exists: PolyNSD, Sheaf-FMTL, copid, Proof-Carrying Numbers, PCCC, SNF Lean.
