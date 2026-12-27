@@ -41,3 +41,17 @@ Families, handoffs, and compatibilities across the fleet. Update this table when
 - Naming: crate name ≠ repo name in several places (homomorphic-hash repo → si-homomorphic-hash crate). Standardize or document per family.
 - Python ↔ Rust: survey of 1,176 Python repos ranked port candidates; tile-refiner done, jazz-voicing-engine next (its README claims a PyPI package that 404s — fix the claim or ship the package).
 - Docs.rs: lib-target requirement now in STANDARDS.md; older bin-only crates may still be failing silently.
+
+
+## Bridge metric (#10, snapshot 2026-12-27 ~09:52 UTC)
+
+Owned crates 747; bridge crates **15** ending  (unchanged since
+mining at 725) / 18 containing "bridge" = 2.0% of estate. Per-family
+density: plato 7/90 (7.8%), fleet 1/17 (5.9%), flux 1/40, quilt 1/40,
+ternary 1/84, lau 1/99, conservation/agent/spectral/sheaf 0. Music-ish set
+(23) carries 3 bridges (13%, densest seam) — addressed by
+symbolic-music-core. Shared-type cores now cover 6/10 combination families
+(conservation, entropy-codec, flux-vm-core, plato-tile-core,
+math-agent-core, symbolic-music-core). Plato bridges have not withered yet
+despite plato-tile-core: bridge count falling is the metric, diff against
+this snapshot next time. Detail: NOTES/2026-12-27-crew-b-combinations-7-8-10.md.

@@ -140,7 +140,7 @@ reduction in the estate (87 → 1 core + application examples) and the slowest;
 do it family-by-family (data structures, then consensus, then ML) as parity
 tests allow. Never delete originals.
 
-## 7. lau-*-agents (93 lau-, 17 *-agents) → agent = math-domain trait — REINVENTION
+## 7. lau-*-agents (93 lau-, 17 *-agents) → agent = math-domain trait — REINVENTION ★ built 2026-12-27
 
 Pieces: lau-{free-probability,information-geometry,game-theory,banach,kahler,
 measure,optimal-transport,…}-agents, lau-agent-{runtime,shell,organism,
@@ -151,7 +151,9 @@ Goal: an agent is a runtime + a math domain plugged in. One runtime
 become domain modules with their theorems as tests. Same shape as #6,
 smaller. Surface: ~25 → 1 runtime + domain modules.
 
-## 8. Music/MIDI (20 crates) → one symbolic-music core — REINVENTION
+Built: **math-agent-core 0.1.0** (crates.io + SuperInstance/math-agent-core) — AgentRuntime + MathDomain trait (state/step/conservation-law, runtime audits invariant, halts uncommitted on drift); free-probability, information-geometry, optimal-transport domains with theorems as tests (11/11); checksum d0ad923b51bda9d4 identical ProArt/Thor. See NOTES/2026-12-27-crew-b-combinations-7-8-10.md.
+
+## 8. Music/MIDI (20 crates) → one symbolic-music core — REINVENTION ★ built 2026-12-27
 
 Pieces: swmidi, cmidi-{core,conservation}, tensor-midi{,-core},
 flux-tensor-midi, tempo-core, harmony-core, flux-algebra (PLR),
@@ -164,6 +166,8 @@ harmony, tensor views, and MIDI wire format as *views* of it. Three
 *-midi-bridge crates exist because the representation was never shared.
 Slackwater already started this (swmidi/tempo/tensor-midi/perception);
 finish it as one core. Surface: 20 → 1 core + views.
+
+Built: **symbolic-music-core 0.1.0** (crates.io + SuperInstance/symbolic-music-core) — events on a tempo map; PLR harmony, piano-roll/chroma/entropy tensor views, SMF MIDI wire with exact round-trip, pack8 8-byte packing; 9/9 tests; checksum cfb688e553113b4c identical ProArt/Thor. See NOTES/2026-12-27-crew-b-combinations-7-8-10.md.
 
 ## 9. Consensus (5+ crates) → agreement as obstruction — REINVENTION
 
