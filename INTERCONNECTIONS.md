@@ -45,7 +45,7 @@ Families, handoffs, and compatibilities across the fleet. Update this table when
 
 ## Bridge metric (#10, snapshot 2026-12-27 ~09:52 UTC)
 
-Owned crates 747; bridge crates **15** ending  (unchanged since
+Owned crates 747; bridge crates **15** with the -bridge suffix (unchanged since
 mining at 725) / 18 containing "bridge" = 2.0% of estate. Per-family
 density: plato 7/90 (7.8%), fleet 1/17 (5.9%), flux 1/40, quilt 1/40,
 ternary 1/84, lau 1/99, conservation/agent/spectral/sheaf 0. Music-ish set
