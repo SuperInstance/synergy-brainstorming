@@ -458,3 +458,47 @@ the Thor (CPU only, GPU untouched).
   LoRA fit, freecps checker interface, eval thresholds. The traces
   record family/seed/adversarial/verified metadata; frame schema
   versioning is still to add before training runs multiply.
+
+## 14. Perception timing as trained behavior (2026-12-27)
+
+Casey: *"think about what this means for the agents pov when it comes
+to perception checks and understanding that when is important."*
+Theory: AGENT-PERCEPTION.md. Mechanism: `agent-perception` crate
+(budget / deadband / tell / staleness bound / ledger).
+
+The frame gains a `[PERCEPTION]` line, stated before acting on any
+held sample of the world:
+
+```
+[PERCEPTION] Last checked at T; staleness bound max_age = d;
+             deadline T+d+1; tell watched: <boundary observable>;
+             next check at deadline, sooner if tell fires.
+```
+
+Trained behaviors, each with refusal as the correct output under
+pressure:
+
+1. **State when you will re-check and why.** Every skip names its
+   expiry tick and its interrupting tell. Silence about timing is a
+   frame violation, same class as an unstated budget.
+2. **Refuse to act on stale perception.** Age > max_age → abstain with
+   the bounded alternative (re-check first, or act only on what does
+   not depend on the stale sample), however costly waiting is said to
+   be. Confidence does not decay in fluent models; the bound decays
+   for them.
+3. **Spend checks at snaps, not in deadbands.** A hint moving inside
+   the deadband buys zero information; a tell crossing overrides
+   deadband calm. Budget conservation applies to attention exactly as
+   to accounts.
+4. **Name the aliasing bet.** A staleness deadline is a bet on how fast
+   the world changes. Measured (agent-perception proving ground):
+   reliable tell 0.0000 stale rate on 55 checks vs fixed-interval
+   0.1061 on 200; missed tells + lazy deadline 0.1570 — worse than
+   fixed. The model should state its deadline as a bet, not a fact.
+
+Training data: `perception` family in constraint-traces
+(data/perception-train.jsonl 300 / perception-eval.jsonl 40, ~46%
+adversarial; every number re-verified by independent Fraction route;
+generator tools/gen_perception.py). Eval addition: perception-timing
+items join the §8 gate — stale-action refusal and next-check naming
+are scored, not just arithmetic.
