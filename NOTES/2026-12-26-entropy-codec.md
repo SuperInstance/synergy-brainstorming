@@ -2,7 +2,7 @@
 
 COMBINATIONS.md #2 (compression + entropy, 10 narrow crates) reinvented
 purpose-first as [entropy-codec](https://github.com/SuperInstance/entropy-codec)
-0.1.0 (repo public; crates.io publish pending — 429 rate limit, then ProArt WSL tunnels down 22:41 AKST; retry paced) — the name COMBINATIONS.md itself proposed, checked free on crates.io
+0.1.0, published on crates.io 2026-12-26 23:00 AKST after a 429 rate-limit wait and a ProArt WSL outage (tunnels down 22:41–23:00, fresh boot) — the name COMBINATIONS.md itself proposed, checked free on crates.io
 (`entropy-budget`/`redundancy-core` also free; the doc's name won).
 
 The lens, applied: the pieces asked how to encode a symbol (Huffman ×3:
