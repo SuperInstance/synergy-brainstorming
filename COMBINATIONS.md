@@ -128,7 +128,9 @@ describes the whole. Reinvention: one `Tile` type + stage traits, stages as
 modules; the 25 repos become the test corpus. Start as glue (facade),
 graduate to reinvention once the Tile type settles. Surface: 25 → 1 + stages.
 
-## 6. Ternary (87 crates) → trit core, applications as examples — REINVENTION (long)
+## 6. Ternary (87 crates) → trit core, applications as examples — REINVENTION (long) ★ first slice built 2026-12-27
+
+Built: **trit-algebra 0.1.0** (trit-core name taken on crates.io) — Trit/Z3, exact BalancedInt, 5-trits/byte packing, lattice logic, Z3 poly/convolve/det, TritTrie; parity vs silo-core/ternary-types documented numbers; checksum 5946851b5d11b02f identical ProArt+Thor. See NOTES/2026-12-27-trit-algebra.md. Remaining families stay downstream until parity lands.
 
 Pieces: ternary-* (84) + silo-core ("pure Z₃ math"), ternary-{lattice,hash,
 entropy,compression} shared with #2.
@@ -169,7 +171,9 @@ finish it as one core. Surface: 20 → 1 core + views.
 
 Built: **symbolic-music-core 0.1.0** (crates.io + SuperInstance/symbolic-music-core) — events on a tempo map; PLR harmony, piano-roll/chroma/entropy tensor views, SMF MIDI wire with exact round-trip, pack8 8-byte packing; 9/9 tests; checksum cfb688e553113b4c identical ProArt/Thor. See NOTES/2026-12-27-crew-b-combinations-7-8-10.md.
 
-## 9. Consensus (5+ crates) → agreement as obstruction — REINVENTION
+## 9. Consensus (5+ crates) → agreement as obstruction — REINVENTION ★ built 2026-12-27
+
+Built: **obstruction-consensus 0.1.0** — Hodge gradient/cycle obstruction measure, affine/angle holonomy, spectral convergence certificate, Transport drive-to-zero (Raft as transport), ternary vote obstruction; parity vs hodge/holonomy/ternary-consensus documented numbers; checksum 12f0339cb957078b identical ProArt+Thor. See NOTES/2026-12-27-obstruction-consensus.md.
 
 Pieces: consensus-raft, hodge-consensus, holonomy-consensus, sheaf-gossip,
 ternary-consensus (+ sheaf-coherence from #3).
