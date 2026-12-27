@@ -52,9 +52,9 @@ plato freeze (89) evidently counted unpublished repos.
 | Family | Total (freeze) | Done | Remaining |
 |---|---:|---:|---:|
 | ternary | 84 | 0 | 84 |
-| lau | 99 | 0 | 99 |
-| plato | 60 | 0 | 60 |
-| flux | 35 | 1 | 34 |
+| lau | 99 | 2 | 97 |
+| plato | 60 | 2 | 58 |
+| flux | 35 | 3 | 32 |
 | conservation | 28 | 2 | 26 |
 | si- | 12 | 3 | 9 |
 | spectral- | 8 | 0 | 8 |
@@ -77,6 +77,13 @@ done; they are recorded in the ledger without changing the family table.
 | 2026-12-27 | ergodic-transport | 0.1.3 | — | slice D |
 | 2026-12-27 | west-african-math | 0.1.3 | — | slice D |
 
+| 2026-12-27 | lau-category-theory | 0.2.2 | lau | textbook-lpf |
+| 2026-12-27 | lau-information-geometry | 0.2.2 | lau | textbook-lpf |
+| 2026-12-27 | plato-deploy-policy | 0.2.1 | plato | textbook-lpf |
+| 2026-12-27 | plato-kernel | 0.3.1 | plato | textbook-lpf |
+| 2026-12-27 | flux-lucid | 0.4.1 | flux | textbook-lpf |
+| 2026-12-27 | flux-ast | 0.1.2 | flux | textbook-lpf |
+
 ## Method note
 
 How a lane updates this file:
@@ -98,22 +105,6 @@ How a lane updates this file:
    math that does not match the code and needs a code fix beyond docs
    scope, publish blocked by rate limit), record it under "Blocked" below
    with the reason instead of silently leaving it in Remaining.
-
-## Pushed, awaiting sequencer publish (not Done)
-
-Textbook pass pushed to GitHub 2026-12-27, patch-bumped, gates clean
-(fmt, clippy --all-targets -D warnings, tests+doctests, rustdoc
--D warnings; plato-kernel is bin-only). Ledger rows move to Done only
-after the Lane A sequencer publishes and the registry verifies.
-
-| Crate | Version | Family | Commit |
-|---|---|---|---|
-| lau-category-theory | 0.2.2 | lau | cfef9b3 |
-| lau-information-geometry | 0.2.2 | lau | c7824dc |
-| plato-deploy-policy | 0.2.1 | plato | b6b0aa4 |
-| plato-kernel | 0.3.1 | plato | 8a581b4 |
-| flux-lucid | 0.4.1 | flux | dce07b4 |
-| flux-ast | 0.1.2 | flux | PR #3 (protected master) |
 
 ## Blocked
 
