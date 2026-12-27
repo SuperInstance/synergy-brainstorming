@@ -61,7 +61,7 @@ Surface: 28 maintained surfaces → 1 core + examples. The domain flavors
 (music, rhythm, fleet, LLM-output enforcement) become *applications* of the
 core, which is what they always were.
 
-## 2. Compression + entropy (10 crates) → `entropy-codec` — REINVENTION
+## 2. Compression + entropy (10 crates) → `entropy-codec` — REINVENTION ★ built 2026-12-26
 
 Pieces: bwt-compress, compress-{huffman,lz77,rle}-rs, compression-algorithms,
 huffman-entropy, ternary-{compression,entropy}, terminal-entropy-harness,
@@ -74,6 +74,8 @@ conservation-core), and codecs as interchangeable transforms
 tests against each original. Huffman is currently implemented three times
 (compress-huffman-rs, compression-algorithms, huffman-entropy) plus a
 ternary variant. Surface: 10 → 1 core + codec modules.
+
+Built: [entropy-codec](https://github.com/SuperInstance/entropy-codec) 0.1.0 — one budget (Shannon/Rényi/Tsallis/KL/order-1 conditional), one canonical Huffman, Store/Huffman/RLE/LZ77/BWT→MTF→RLE→Huffman transforms priced by measured redundancy R = L − H(X) against H0 and H1. Parity vs the three Huffman originals (entropy and L identical, 1e-12); proving checksum ede5e1aa77c4a2bb identical ProArt+Thor. Repo public 2026-12-26; crates.io publish pending (429, then ProArt down). See NOTES/2026-12-26-entropy-codec.md.
 
 ## 3. Sheaf + spectral (17 crates) → one Laplacian core — REINVENTION
 
