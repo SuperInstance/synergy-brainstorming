@@ -54,3 +54,32 @@ Distilled from real work; each item earned its place by breaking or by working. 
 - [ ] Name the handoff: if crate A produces what crate B consumes, both READMEs say so, with the shared type/format named.
 - [ ] Append a dated note to synergy-brainstorming `NOTES/` when a handoff, collision, or shared pattern is discovered.
 - [ ] Python→Rust ports keep parity tests against the original's behaviour, and report the speedup curve, not a single number.
+
+## Audit / hardening passes (2026-12-26, slice D)
+
+- [ ] An audit list names its **freeze time and timezone window** — with
+  queues/sibling lanes publishing concurrently, "everything published
+  today" is only definitive at a stated snapshot (AKST vs UTC changes
+  the set). See `PRODUCTION-AUDIT-2026-12-26.md`.
+- [ ] Metadata completeness is checked from the **registry API**, not
+  the manifest: description/repository/documentation/README/keywords/
+  categories/license per published version. `documentation` URL is the
+  most-missed field; workspace `[workspace.package]` does **not**
+  supply per-crate `documentation`/`readme` — set them in each member.
+- [ ] **Merge open repair PRs before patch-bumping** a crate; a green
+  unmerged PR may already carry the next version bump and fixes.
+- [ ] `cargo test --all-targets` (not just `--workspace`) before
+  publish — it runs criterion benches in debug, where overflow panics
+  on extreme inputs surface. Saturating arithmetic at input extremes;
+  regression-test the extreme case.
+- [ ] Version-bump publishes are **rate-limited too** (~1 update/min
+  account-wide under load, 429 with retry-after; sibling lanes share
+  the budget). Pace bumps and registry-verify each.
+- [ ] Adding CI to a repo that never had it: run
+  `cargo clippy --all-targets -- -D warnings` locally first — clippy
+  lint drift otherwise makes the first CI run red for unrelated
+  reasons.
+- [ ] Declare `rust-version` (MSRV) — undeclared in 178/206 crates in
+  the 2026-12-26 audit, so toolchain drift is invisible.
+- [ ] docs.rs "built" means a documented lib target exists (coverage
+  shown); bin-only crates have no docs until a `lib.rs` lands.
