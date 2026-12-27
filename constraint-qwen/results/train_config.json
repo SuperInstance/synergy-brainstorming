@@ -1,0 +1,30 @@
+{
+ "cfg": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "lr": 0.0002,
+  "epochs": 3,
+  "batch": 8,
+  "grad_accum": 2,
+  "max_len": 256,
+  "seed": 20261226,
+  "targets": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ]
+ },
+ "base": "/home/caseydigennaro/models/Qwen3-0.6B-BF16",
+ "train_n": 640,
+ "epoch_losses": [
+  0.4813,
+  0.117,
+  0.0762
+ ],
+ "wall_s": 124.9
+}

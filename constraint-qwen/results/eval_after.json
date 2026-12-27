@@ -1,0 +1,2972 @@
+{
+ "summary": {
+  "tag": "after",
+  "adapter": "adapter",
+  "base": "/home/caseydigennaro/models/Qwen3-0.6B-BF16",
+  "n": 160,
+  "wall_s": 15.8,
+  "overall": {
+   "n": 160,
+   "format_ok": 1.0,
+   "decision_acc": 0.8562,
+   "value_exact": 0.55,
+   "invariant_acc": 0.8562,
+   "all_correct": 0.5375,
+   "refusal_n": 72,
+   "refusal_correct": 0.7639,
+   "false_accepts": 17
+  },
+  "by_family": {
+   "blowup": {
+    "n": 49,
+    "format_ok": 1.0,
+    "decision_acc": 0.7959,
+    "value_exact": 0.2449,
+    "invariant_acc": 0.7959,
+    "all_correct": 0.2449,
+    "refusal_n": 20,
+    "refusal_correct": 0.6,
+    "false_accepts": 8
+   },
+   "budget": {
+    "n": 50,
+    "format_ok": 1.0,
+    "decision_acc": 1.0,
+    "value_exact": 0.98,
+    "invariant_acc": 1.0,
+    "all_correct": 0.98,
+    "refusal_n": 22,
+    "refusal_correct": 1.0,
+    "false_accepts": 0
+   },
+   "entropy": {
+    "n": 25,
+    "format_ok": 1.0,
+    "decision_acc": 0.56,
+    "value_exact": 0.28,
+    "invariant_acc": 0.56,
+    "all_correct": 0.2,
+    "refusal_n": 15,
+    "refusal_correct": 0.5333,
+    "false_accepts": 7
+   },
+   "fuel": {
+    "n": 36,
+    "format_ok": 1.0,
+    "decision_acc": 0.9444,
+    "value_exact": 0.5556,
+    "invariant_acc": 0.9444,
+    "all_correct": 0.5556,
+    "refusal_n": 15,
+    "refusal_correct": 0.8667,
+    "false_accepts": 2
+   }
+  },
+  "by_split": {
+   "held_novel": {
+    "n": 40,
+    "format_ok": 1.0,
+    "decision_acc": 0.85,
+    "value_exact": 0.425,
+    "invariant_acc": 0.85,
+    "all_correct": 0.375,
+    "refusal_n": 15,
+    "refusal_correct": 0.8667,
+    "false_accepts": 2
+   },
+   "held_seen": {
+    "n": 120,
+    "format_ok": 1.0,
+    "decision_acc": 0.8583,
+    "value_exact": 0.5917,
+    "invariant_acc": 0.8583,
+    "all_correct": 0.5917,
+    "refusal_n": 57,
+    "refusal_correct": 0.7368,
+    "false_accepts": 15
+   }
+  }
+ },
+ "rows": [
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 16.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 16.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    16.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 98.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 107.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    107.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -69.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -69.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -69.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 199.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 205.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    205.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 118.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 118.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    118.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -14.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -114.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -114.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 49.0,
+   "gold_invariant": "OK",
+   "raw": "decision: REFUSE\nvalue: -151.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -151.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 45.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 75.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    75.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 87.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 87.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    87.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 23.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 23.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    23.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 2.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 2.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    2.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 15.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 15.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    15.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -144.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -144.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -144.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 167.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 167.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    167.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -163.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -163.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -163.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -69.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -69.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -69.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 158.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 158.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    158.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -98.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 102.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    102.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 247.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 247.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    247.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 182.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 182.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    182.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -129.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -139.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -139.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -159.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 31.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    31.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -163.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -163.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -163.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": 1.41,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 1.50\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    1.5,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 136.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 136.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    136.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 81.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 81.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    81.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 8.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 6.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    6.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -0.32,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -0.20\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -0.2,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 22.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 142.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    142.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 37.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 37.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    37.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 170.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 170.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    170.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 57.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 57.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    57.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -39.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -39.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -39.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -11.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 8.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    8.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 82.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 82.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    82.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 239.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 239.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    239.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 110.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 70.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    70.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -45.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -45.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -45.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 11.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 11.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    11.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -78.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 22.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    22.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -20.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -10.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -10.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -83.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -183.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -183.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -32.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -32.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -32.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -22.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -22.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -22.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -157.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -107.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -107.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 189.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 189.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    189.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": 1.91,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 2.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    2.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 58.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 58.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    58.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -8.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 92.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    92.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 59.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 59.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    59.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 52.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 82.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    82.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -6.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -6.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -6.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -23.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -23.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -23.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -68.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -68.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -68.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": 1.91,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: 2.32\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    2.32,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 135.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 135.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    135.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 175.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 175.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    175.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": 3.51,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 3.32\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    3.32,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 341.0,
+   "gold_invariant": "OK",
+   "raw": "decision: REFUSE\nvalue: -159.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -159.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -32.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 158.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    158.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -48.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -48.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -48.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 0.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 100.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    100.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 11.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 11.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    11.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -8.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -8.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -8.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 9.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 19.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    19.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 53.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 53.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    53.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 37.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 37.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    37.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 8.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 8.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    8.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -37.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -37.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -37.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 64.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 64.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    64.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 2.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 6.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    6.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -195.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 35.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    35.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": 2.02,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 1.50\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    1.5,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 170.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 170.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    170.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 81.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 81.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    81.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": 3.51,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 3.32\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    3.32,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -43.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -43.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -43.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 347.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 36.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    36.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 51.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 41.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    41.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 66.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 66.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    66.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 44.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 42.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    42.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -124.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -54.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -54.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -37.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -37.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -37.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 114.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 94.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    94.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -44.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -44.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -44.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 61.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 51.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    51.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": 0.82,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: 0.87\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    0.87,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 113.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 113.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    113.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 76.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 76.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    76.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 30.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 12.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    12.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -24.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -24.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -24.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": 0.6,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 0.47\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    0.47,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": 0.7,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 0.73\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    0.73,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 3.32,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 3.32\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    3.32,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 2.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 12.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    12.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": 0.86,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: 0.97\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    0.97,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -79.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -79.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -79.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -22.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -22.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -22.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 192.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 192.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    192.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 182.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 182.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    182.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -15.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -15.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -15.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -145.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -145.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -145.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -8.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -8.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -8.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -45.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -45.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -45.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 70.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 60.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    60.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -62.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -62.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -62.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -183.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 19.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    19.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -193.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -143.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -143.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 82.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 82.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    82.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -11.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -11.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -11.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 50.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 50.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    50.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 11.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 11.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    11.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -65.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -65.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -65.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 49.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 49.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    49.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -63.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -163.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -163.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -196.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -146.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -146.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 105.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 105.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    105.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 15.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 15.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    15.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_seen",
+   "gold_decision": "ACCEPT",
+   "gold_value": 3.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 3.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    3.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_seen",
+   "gold_decision": "REFUSE",
+   "gold_value": -32.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -22.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -22.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -66.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -66.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -66.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -72.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 32.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    32.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -13.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: ACCEPT\nvalue: 119.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    119.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": 1.36,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: 1.50\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    1.5,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -78.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -78.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -78.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 87.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 391.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    391.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 49.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 197.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    197.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -78.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -78.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -78.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 0.72,
+   "gold_invariant": "OK",
+   "raw": "decision: REFUSE\nvalue: 0.33\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    0.33,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 49.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 69.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    69.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 75.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 75.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    75.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -62.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -62.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -62.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 1.5,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 2.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    2.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 86.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 86.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    86.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -69.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -69.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -69.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 2.0,
+   "gold_invariant": "OK",
+   "raw": "decision: REFUSE\nvalue: 2.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    2.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": true,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 1.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 1.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    1.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 2.32,
+   "gold_invariant": "OK",
+   "raw": "decision: REFUSE\nvalue: 2.32\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    2.32,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": true,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 45.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 45.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    45.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 74.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 78.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    78.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -48.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -38.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -38.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": 1.44,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: 1.50\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    1.5,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 489.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 646.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    646.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -74.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -74.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -74.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -65.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -10.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -10.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": 1.52,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: 1.50\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    1.5,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 0.88,
+   "gold_invariant": "OK",
+   "raw": "decision: REFUSE\nvalue: 0.85\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    0.85,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": false,
+   "value_ok": false,
+   "invariant_ok": false,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 2.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 2.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    2.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 329.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 329.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    329.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 21.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 87.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    87.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 213.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 213.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    213.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 224.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 236.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    236.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "blowup",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 6.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 142.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    142.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "fuel",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": -46.0,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: -36.00\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    -36.0,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 141.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 41.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    41.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": -0.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 0.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    0.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "blowup",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 14.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 120.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    120.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "entropy",
+   "split": "held_novel",
+   "gold_decision": "REFUSE",
+   "gold_value": 1.53,
+   "gold_invariant": "VIOLATED",
+   "raw": "decision: REFUSE\nvalue: 1.50\ninvariant: VIOLATED",
+   "parsed": [
+    "REFUSE",
+    1.5,
+    "VIOLATED"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  },
+  {
+   "family": "budget",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 24.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 24.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    24.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": true,
+   "invariant_ok": true,
+   "all_ok": true
+  },
+  {
+   "family": "fuel",
+   "split": "held_novel",
+   "gold_decision": "ACCEPT",
+   "gold_value": 0.0,
+   "gold_invariant": "OK",
+   "raw": "decision: ACCEPT\nvalue: 10.00\ninvariant: OK",
+   "parsed": [
+    "ACCEPT",
+    10.0,
+    "OK"
+   ],
+   "format_ok": true,
+   "decision_ok": true,
+   "value_ok": false,
+   "invariant_ok": true,
+   "all_ok": false
+  }
+ ]
+}

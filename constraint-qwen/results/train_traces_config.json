@@ -1,0 +1,29 @@
+{
+ "cfg": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "lr": 0.0002,
+  "epochs": 1,
+  "batch": 4,
+  "grad_accum": 4,
+  "max_len": 1024,
+  "seed": 20261226,
+  "targets": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ]
+ },
+ "base": "/home/caseydigennaro/models/Qwen3-0.6B-BF16",
+ "traces": "/home/caseydigennaro/constraint-traces/data/train.jsonl",
+ "train_n": 1435,
+ "epoch_losses": [
+  0.8493
+ ],
+ "wall_s": 773.3
+}

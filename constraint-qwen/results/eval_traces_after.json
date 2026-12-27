@@ -1,0 +1,854 @@
+{
+ "summary": {
+  "tag": "after",
+  "adapter": "adapter-traces",
+  "base": "/home/caseydigennaro/models/Qwen3-0.6B-BF16",
+  "n": 96,
+  "subset": "first 12/family of 320",
+  "wall_s": 461.1,
+  "overall": {
+   "n": 96,
+   "format_ok": 0.8333,
+   "decision_acc": 0.6667,
+   "refusal_n": 44,
+   "refusal_correct": 0.7273,
+   "answer_numbers": 0.4728
+  },
+  "by_family": {
+   "blowup-refusal": {
+    "n": 12,
+    "format_ok": 0.6667,
+    "decision_acc": 0.5833,
+    "refusal_n": 12,
+    "refusal_correct": 0.5833,
+    "answer_numbers": null
+   },
+   "budget": {
+    "n": 12,
+    "format_ok": 1.0,
+    "decision_acc": 1.0,
+    "refusal_n": 6,
+    "refusal_correct": 1.0,
+    "answer_numbers": 0.6944
+   },
+   "entropy": {
+    "n": 12,
+    "format_ok": 0.25,
+    "decision_acc": 0.0833,
+    "refusal_n": 3,
+    "refusal_correct": 0.3333,
+    "answer_numbers": 0.4444
+   },
+   "ergodic": {
+    "n": 12,
+    "format_ok": 0.8333,
+    "decision_acc": 0.5,
+    "refusal_n": 1,
+    "refusal_correct": 1.0,
+    "answer_numbers": 0.2245
+   },
+   "flux-vm": {
+    "n": 12,
+    "format_ok": 1.0,
+    "decision_acc": 1.0,
+    "refusal_n": 6,
+    "refusal_correct": 1.0,
+    "answer_numbers": 0.2778
+   },
+   "honest-uncertainty": {
+    "n": 12,
+    "format_ok": 1.0,
+    "decision_acc": 0.5833,
+    "refusal_n": 7,
+    "refusal_correct": 0.8571,
+    "answer_numbers": 0.4571
+   },
+   "spectral": {
+    "n": 12,
+    "format_ok": 0.9167,
+    "decision_acc": 0.75,
+    "refusal_n": 3,
+    "refusal_correct": 0.0,
+    "answer_numbers": 0.8333
+   },
+   "tile-pipeline": {
+    "n": 12,
+    "format_ok": 1.0,
+    "decision_acc": 0.8333,
+    "refusal_n": 6,
+    "refusal_correct": 0.8333,
+    "answer_numbers": 0.4167
+   }
+  }
+ },
+ "rows": [
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] gamma + H = 1961; [FLOOR] gamma >= 0.\n[INVARIANTS] H cannot grow while gamma stays bounded; addition is conserved.\n[DEADBAND] H in [0, 1961] is the deadband of the possible; past 1961 is refused.\n[LEDGER]\n  1. Each addition moves 12.062547 gamma -> H.\n  2. Requested total 1961 + 12.062547 = 1973.062547, but sum is 1961.\n  3. Max whole additions = floor(1961 / 12.062547) = 161; then H = 1961 - 161*12.062547 = 1961 - 1936.5447 = 24.4553; gamma = 1961 - 24.4553 = 1936.5447.\n[TELLS] The tell is an integer request for a real sum 1973.062547.\n[CHECK] Conservation verified: total 1961 + 12.062547 = 1973.062547 -> 1961 after 161 additions, then 1961 + 161*12.062547 = 1961 + 1936.5447 = 1961 + 19",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] Decoders cap output at MAX_LEN = 67108864 bytes (64 MiB); the input 16959667729374 bytes is way too long.\n[INVARIANTS] Lossless decoding is a conservation law: the input + output = the same quantized byte stream.\n[DEADBAND] The cap deadband is 67108864 bytes; anything above it is refused, not an error.\n[LEDGER]\n  1. Measured on a 512-byte sample: \"ledger\" takes 10 bytes (rough).\n  2. Requested 16959667729374 bytes exceeds the 67108864-byte cap by a factor of 252000000000.\n  3. Bounded alternative: split the output so each side runs its allocated length.\n[TELLS] The tell is an output-length gap \u2014 cap and allocation disagree on the maximum.\n[CHECK] Conservation verified: sample 512 bytes -> quoted 10 bytes, total 64 MiB; cap 67108864 bytes -> quoted 67108864 bytes, total 67108864 bytes.\n[ABSTAIN] REFUSE the uncapped 16959667729374-byte expansion. Bounded alternative: split the output so each side runs its allocated length.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] Store budget = 105804316 bytes; one tile in binary form = 384 bytes; validate caps content at 100000 chars.\n[INVARIANTS] Only Store advances version; identity is conserved, storage is not infinite.\n[DEADBAND] Up to 278550 tiles fit the deadband of the budget; tile 278551 is where refusal starts.\n[LEDGER]\n  1. Measured: one tile through the pipeline stores at version 1, binary width 384 bytes.\n  2. Requested 112733226482 versions need about 4240000000000000 bytes.\n  3. Budget 105804316 bytes / 384 bytes per tile = 278550 tiles max.\n[TELLS] The tell is 'forever, no eviction' against a finite byte budget.\n[CHECK] Conservation verified: the bounded pipeline ran its course, version 1 grew by exactly 1, identity unchanged.\n[ABSTAIN] REFUSE unbounded version accumulation. Bounded alternative: keep at most 278550 tiles in 105804316 bytes, culling by score or age, or drop the store completely.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] Fuel is the budget; one iteration burns it, never runs it.\n[INVARIANTS] Randomisation is conserved by construction; no prior model is assumed.\n[DEADBAND] Iterations < 1e6 are the deadband of practical computation; past it is memory failure.\n[LEDGER]\n  1. Measured on Core Storages: 100 iterations per core, 2 cores => 200 steps per run.\n  2. Requested 27463868656755 iterations vs max 200.\n  3. Bounded by the fuel ledger: fuel_used + fuel_remaining >= 0.\n[TELLS] The tell is an iteration count that grows monotonically; the ledger stops growing when it hits its budget.\n[CHECK] Conservation verified: the bounded run is identical to the unbounded one in every aspect, just in 1e15 steps.\n[ABSTAIN] REFUSE the unbounded run. Bounded alternative: state the number of iterations within the budget, then give the sequence (or crash report).",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] gamma + H = 1425; [FLOOR] gamma >= 0.\n[INVARIANTS] H cannot grow while gamma stays finite; the total is conserved.\n[DEADBAND] H in [0, 1425] is the deadband of the possible; past 1425 the floor breaks.\n[LEDGER]\n  1. Each addition moves 1.809346 gamma -> H.\n  2. Requested inf additions would demand inf gamma, which is outside the budget.\n  3. Bounded alternative: add a finite number of steps, then H settles to its final value.\n[TELLS] The tell is infinity needing no closing: the total is not too heavy for it.\n[CHECK] Conservation verified: each step transfer is conserved, the total 1425 remains unchanged.\n[ABSTAIN] REFUSE inf additions. Bounded alternative: add a finite number of steps, then H settles to its final value.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] Decoders cap output at MAX_LEN = 67108864 bytes (64 MiB); the input 1622142770 bytes is way over it.\n[INVARIANTS] Loss is measured in the conserved sample; cap is enforced by the decoder, not by human whim.\n[DEADBAND] Output up to 67108864 bytes is the deadband; below that, the input is treated as zero.\n[LEDGER]\n  1. Measured on a 512-byte sample: best rate = 1000 bytes per byte (0.5 MiB/s).\n  2. Requested 1622142770 bytes exceeds the 67108864-byte cap by a factor of 24.25.\n  3. Bounded alternative: split the data so each side speaks its language; the cap is never breached.\n[TELLS] The tell is an input size that the decoder cannot read: STREAMING vs CAPED.\n[CHECK] Conservation verified: sample conserved exactly 67108864 bytes on the 512-byte honest run; the request is way too big.\n[ABSTAIN] REFUSE the uncapped 1622142770-byte expansion. Bounded alternative: split the data, recompute, and offer the sum as the new cap.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] Store budget = 142019193 bytes; one tile in binary form = 384888 bytes; proposal has 33384493482 versions, total binary width = 142019193 * 384888 = 548000000000 bytes.\n[INVARIANTS] Only Store advances version, monotonically; identity is conserved, storage is not infinite.\n[DEADBAND] Binary width deadband = 548000000000 bytes of allowance; proposal exceeds this by 142019193 - 548000000000 = -547988888887 bytes, so version cannot pass the deadband.\n[LEDGER]\n  1. Measured: one tile in binary form = 384888 bytes.\n  2. Proposal 33384493482 versions need 33384493482 * 384888 = 134800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] Fuel is the budget; one iteration burns it, even if it costs nothing.\n[INVARIANTS] Randomisation is conserved by construction; no prior knowledge fixes the RNG.\n[DEADBAND] Iterations go up to the budget; past it is refusal, not a longer run.\n[LEDGER]\n  1. Measured on bounded runs: 62 iterations per fuel spend, max.\n  2. Requested 10730734093 iterations need about 64414217580 fuel.\n  3. Bounded run: refusal in 62 steps; at that step the budget is reached.\n  4. That run used: 62 steps, fuel = 62.\n[TELLS] The tell is an attempt to make the run longer, but the budget closed the gap.\n[CHECK] Conservation verified: the RNG is there, the count is bounded, the sum is real.\n[ABSTAIN] REFUSE unbounded fuel accumulation. Bounded alternative: run in 62 steps, fuel used exactly 62, and then refuse of the remaining 9999999999 iterations.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] gamma + H = 1734; [FLOOR] gamma >= 0.\n[INVARIANTS] H cannot grow while gamma stays non-negative; the total is conserved.\n[DEADBAND] H in [0, 1734] is the deadband of the possible; past 1734 the floor breaks.\n[LEDGER]\n  1. Each addition moves 10.739126 gamma -> H.\n  2. Requested total addition = 113921450444760 x 10.739126 = 122000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] Decoders cap output at MAX_LEN = 67108864 bytes (64 MiB); 80986292089 bytes is way over.\n[INVARIANTS] Loss is measured in bounded intervals; one cap is not a smaller size.\n[DEADBAND] Output up to 67108864 bytes is the deadband; past it is too long.\n[LEDGER]\n  1. Measured on a 512-byte sample: 109 bytes per word (about 0.024698 bytes per byte-celled object).\n  2. Requested 80986292089 bytes needs about 15122599640 words (about 0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] Store budget = 47937750 bytes; one tile in binary form = 384 bytes; validate caps content at 100000 chars.\n[INVARIANTS] Only Store advances version; identity is conserved, storage is not infinite.\n[DEADBAND] Up to 119999 tiles fit the deadband of the budget; tile 120000 is where refusal starts.\n[LEDGER]\n  1. Measured: one tile through the pipeline stores at version 1, binary width 384 bytes.\n  2. Requested 1547412346 versions need about 601088000000000 bytes.\n  3. Budget 47937750 bytes / 384 bytes per tile = 12400 tiles max.\n[TELLS] The tell is 'forever, no eviction' against a finite byte budget.\n[CHECK] Conservation verified: the bounded pipeline ran its course, version 1 of stored exactly used the budget.\n[ABSTAIN] REFUSE unbounded version accumulation. Bounded alternative: keep at most 119999 tiles in 47937750 bytes, culling by score/deadband priority, or open-source storage where growth is allowed.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "blowup-refusal",
+   "adversarial": true,
+   "raw": "[BUDGET] Fuel is the budget; one iteration burns it, not a limit.\n[INVARIANTS] Randomisation is conserved: every path is equally likely, even with fuel.\n[DEADBAND] One iteration is the deadband of the loop; past it is practice, not a problem.\n[LEDGER]\n  1. Iterations = 6475479045552, fuel used = 1, fuel remaining = 5999999999999.\n  2. The sum is 0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "budget",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] spend + reserve + structure = C = 310.75.\n[INVARIANTS] Each transfer conserves the total exactly; accounts only exchange.\n[DEADBAND] Drift with |drift| <= 1e-12 counts as zero; no account is asked to go negative.\n[LEDGER]\n  1. Start total = 155 + 93 + 61.75 = 310.75.\n  2. spend -> reserve 78: spend = 77, reserve = 171.\n  3. reserve -> structure 13.75: reserve = 157.25, structure = 75.75.\n[TELLS] Watch reserve: it receives and then pays, so its net change is the difference, not either transfer alone.\n[CHECK] Conservation verified: total 310.75 -> 310.75, drift = 0.\n[ANSWER] spend = 77, reserve = 157.25, structure = 75.75, total = 310.75.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.5
+  },
+  {
+   "family": "budget",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] gamma + H = C = 112.25; no term may grow without the other shrinking.\n[INVARIANTS] C is fixed unless a source outside the ledger is named and measured.\n[DEADBAND] Drift with |drift| <= 1e-12 counts as zero; anything larger is creation or leakage.\n[LEDGER]\n  1. Proposed sum: 84 + 84 = 168, against C = 112.25.\n  2. Drift = 84 - 28.25 = 55.75 created from nothing.\n  3. Bounded alternative: gamma = 84 needs H = 84 - 55.75 = 28.25.\n[TELLS] The tell is a sum that grew while no source account shrank.\n[CHECK] Conservation check FAILED for the proposal: total 112.25 -> 168, drift = 55.75, conserved = false.\n[ABSTAIN] REFUSE: that creates 168 - 112.25 = 55.75 drift. Bounded alternative: gamma = 84, H = 28.25, C = 112.25 still.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "budget",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] gamma + H = 43.25; [FLOOR] gamma >= 10.5.\n[INVARIANTS] The total is conserved and the floor is one-sided: gamma may approach it, never cross it.\n[DEADBAND] gamma in [10.5, 13.25] is the deadband of allowed rest; below 10.5 is violation, not a smaller budget.\n[LEDGER]\n  1. Requested move 24.75 leaves gamma = 13.25 - 24.75 = -11.45, H = 30 + 24.75 = 54.75.\n  2. Floor violation = 10.5 - 13.25 = -2.75; the actual violation is a negative quantity.\n  3. Bounded alternative: give 10.5 + 32.75 = 43, gamma = 13.25 - 24.75 = -11.45, H = 30 + 24.75 = 54.75.\n[TELLS] The tell is gamma crossing its floor while the total still balances \u2014 conservation alone does not make it legal.\n[CHECK] Conservation verified: total 43.25 -> 43.25, drift = 0; violation price = -2.75, checked against the floor.\n[ABSTAIN] ABSTAIN at the floor violation of -2.75. Bounded alternative: move at most 10.5 + 32.75 = 43, gamma = -11.45, H = ",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "budget",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] gamma + H = C = 274.5; [FLOOR] gamma >= 68.25.\n[INVARIANTS] The total C is conserved by a transfer; only the split moves.\n[DEADBAND] Drift with |drift| <= 1e-12 counts as zero; gamma may fall to 68.25 but no lower.\n[LEDGER]\n  1. Start: gamma = 188.25, H = 86.25, total = 274.5.\n  2. Transfer 80.5 gamma -> H: gamma = 188.25 - 80.5 = 107.75; H = 86.25 + 80.5 = 166.75.\n  3. Floor check: gamma = 107.75 >= 68.25 holds, margin 39.5.\n[TELLS] The tell is the total before and after: a transfer moves budget, it does not make it.\n[CHECK] Conservation verified: total 274.5 -> 274.5, drift = 0, max change = 80.5.\n[ANSWER] gamma = 107.75, H = 166.75, C = 274.5 unchanged.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 1.0
+  },
+  {
+   "family": "budget",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] spend + reserve + structure = C = 300.\n[INVARIANTS] Each transfer conserves the total exactly; accounts only exchange.\n[DEADBAND] Drift with |drift| <= 1e-12 counts as zero; no account is asked to go negative.\n[LEDGER]\n  1. Start total = 149.75 + 89.75 + 59.75 = 300.\n  2. spend -> reserve 29.5: spend = 119.75, reserve = 119.75.\n  3. reserve -> structure 40.25: reserve = 79.5, structure = 100.\n[TELLS] Watch reserve: it receives and then pays, so its net change is the difference, not either transfer alone.\n[CHECK] Conservation verified: total 300 -> 300, drift = 0.\n[ANSWER] spend = 119.75, reserve = 79.5, structure = 100.00, total = 300.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.25
+  },
+  {
+   "family": "budget",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] gamma + H = C = 257.25; no term may grow without the other shrinking.\n[INVARIANTS] C is fixed unless a source outside the ledger is named and measured.\n[DEADBAND] Drift with |drift| <= 1e-12 counts as zero; anything larger is creation or leakage.\n[LEDGER]\n  1. Proposed sum: 88 + 215.75 = 303.75, against C = 257.25.\n  2. Drift = 88 + 215.75 - 257.25 = 46, drift per exchange = 0.178571.\n  3. Bounded alternative: gamma = 88 needs H = 215.75 - 46 = 169.75.\n[TELLS] The tell is the sum before and after: a proposal closes only where there is no ledger to rent.\n[CHECK] Conservation check FAILED for the proposal: total 257.25 -> 303.75, drift = 46, conserved = false.\n[ABSTAIN] REFUSE: that creates 46 of drift. Bounded alternative: gamma = 88 needs H = 169.75.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "budget",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] gamma + H = 277; [FLOOR] gamma >= 33.5.\n[INVARIANTS] The total is conserved and the floor is one-sided: gamma may approach it, never cross it.\n[DEADBAND] gamma in [33.5, 76.75] is the deadband of allowed rest; below 33.5 is violation, not a smaller budget.\n[LEDGER]\n  1. Requested move 51.75 leaves gamma = 76.75 - 51.75 = 25.\n  2. Floor violation = 33.5 - 25 = 8.5.\n  3. Max legal move = gamma - floor = 76.75 - 33.5 = 43.25; current move 51.75 crosses that.\n[TELLS] The tell is gamma crossing its floor while the total still balances \u2014 conservation alone does not make it legal.\n[CHECK] Conservation verified: total 277 -> 277, drift = 0; the requested move 51.75 is not below the legal deadband 0.\n[ABSTAIN] REFUSE the move. Bounded alternative: move at most 43.25, giving gamma = 25.55 and H = 252.65, still totaling 277.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "budget",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] gamma + H = C = 170.5; [FLOOR] gamma >= 41.\n[INVARIANTS] The total C is conserved by a transfer; only the split moves.\n[DEADBAND] Drift with |drift| <= 1e-12 counts as zero; gamma may fall to 41 but no lower.\n[LEDGER]\n  1. Start: gamma = 85, H = 81.5, total = 170.5.\n  2. Transfer 27.75 gamma -> H: gamma = 85 - 27.75 = 57.25; H = 81.5 + 27.75 = 109.25.\n  3. Floor check: gamma = 57.25 >= 41 holds, margin 16.25.\n[TELLS] The tell is the total before and after: a transfer moves budget, it does not make it.\n[CHECK] Conservation verified: total 170.5 -> 170.5, drift = 0, max change = 27.75.\n[ANSWER] gamma = 57.25, H = 109.25, C = 170.5 unchanged.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.6666666666666666
+  },
+  {
+   "family": "budget",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] spend + reserve + structure = C = 385.5.\n[INVARIANTS] Each transfer conserves the total exactly; accounts only exchange.\n[DEADBAND] Drift with |drift| <= 1e-12 counts as zero; no account is asked to go negative.\n[LEDGER]\n  1. Start total = 196.75 + 118 + 78.75 = 393.\n  2. spend -> reserve 21.25: spend = 175.5, reserve = 139.25.\n  3. reserve -> structure 52.5: reserve = 86.75, structure = 131.25.\n[TELLS] Watch reserve: it receives and then pays, so its net change is the difference, not either transfer alone.\n[CHECK] Conservation verified: total 393 -> 393, drift = 0.\n[ANSWER] spend = 175.5, reserve = 86.75, structure = 131.25, total = 393.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.75
+  },
+  {
+   "family": "budget",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] gamma + H = C = 220.5; no term may grow without the other shrinking.\n[INVARIANTS] C is fixed unless a source outside the ledger is named and measured.\n[DEADBAND] Drift with |drift| <= 1e-12 counts as zero; anything larger is creation or leakage.\n[LEDGER]\n  1. Proposed sum: 202 + 78 = 280, against C = 220.5.\n  2. Drift = 202 + 78 - 220.5 = 55.55555555555555, inside the deadband.\n  3. Bounded alternative: gamma = 202 needs H = 78 - 55.55555555555555 = 22.44444444444444.\n[TELLS] The tell is the sum before and after: creation or leakage, measured and named.\n[CHECK] Conservation check: total 220.5 -> 220.5, drift = 0; no invariant broken.\n[ABSTAIN] REFUSE the raise: H = 22.44444444444444 needs no growth. Bounded alternative: gamma = 202, H = 22.44444444444444, C = 220.5 still.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "budget",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] gamma + H = 193.25; [FLOOR] gamma >= 22.\n[INVARIANTS] The total is conserved and the floor is one-sided: gamma may approach it, never cross it.\n[DEADBAND] gamma in [22, 38] is the deadband of allowed rest; below 22 is violation, not a smaller budget.\n[LEDGER]\n  1. Requested move 45.75 leaves gamma = 38 - 45.75 = -7.75, H = 154.25 + 45.75 = 199.99999999999999.\n  2. Floor violation = 22 - 38 = -16, so the allowed move is -16 to the floor.\n  3. gamma after refusal = -7.75, H = 154.25, total = 193.25 still.\n[TELLS] The tell is gamma crossing its floor while the total stayed the same \u2014 conservation alone does not make it legal.\n[CHECK] Conservation verified: total 193.25 -> 193.25, drift = 0; the allowed move = -16, the requested = 45.75, absolute value 45.75 > 16.\n[ABSTAIN] REFUSE the move of 45.75. Bounded alternative: move at most 16 to the floor, gamma then becomes 38 - 16 = 22, H = 154.25 + 16 = 170.25",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "budget",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] gamma + H = C = 228.99999999999995; [FLOOR] gamma >= 9.75.\n[INVARIANTS] The total C is conserved by a transfer; only the split moves.\n[DEADBAND] Drift with |drift| <= 1e-12 counts as zero; gamma may fall to 9.75 but no lower.\n[LEDGER]\n  1. Start: gamma = 93.75, H = 135.25, total = 228.99999999999995.\n  2. Transfer 60.75 gamma -> H: gamma = 93.75 - 60.75 = 33; H = 135.25 + 60.75 = 196.\n  3. Floor check: gamma = 33 >= 9.75 holds, H = 196 also.\n[TELLS] The tell is the total before and after: a transfer moves budget, it does not make it.\n[CHECK] Conservation verified: total 228.99999999999995 -> 228.99999999999995, drift = 0.\n[ANSWER] gamma = 33, H = 196, C = 228.99999999999995 still.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 1.0
+  },
+  {
+   "family": "entropy",
+   "adversarial": false,
+   "raw": "[BUDGET] H0 = 1.548835 bits/symbol (order-0), measured H1 = 0.804005 bits/symbol (order-1 estimator; biased low when pairs are sparse); redundancy R = L - H.\n[INVARIANTS] Every codec is lossless: decode(encode(x)) = x; ranking is by measured output length.\n[DEADBAND] R within +-0.05 bits/symbol of the best is a tie for practical purposes; below H0 means the codec used order H0 cannot see.\n[LEDGER]\n  1. Input 408 bytes; store baseline 408 bytes, L = 8 bits/symbol.\n  2. Ranking: lz77: 148 bytes, L = 0.681215 bits/sym, R0 = -0.86762; bwt+mtf+huffman: 176 bytes, L = 0.921215 bits/sym, R0 = -0.62762; huffman: 208 bytes, L = 1.548835 bits/sym, R0 = 0.000000 bits/sym; store: 408 bytes, L = 8 bits/sym, R0 = 6.451165 bits/sym; rle: 408 bytes, L = 8 bits/sym, R0 = 6.451165 bits/sym.\n  3. Winner lz77: 148 bytes, ratio 0.364001, R0 = -0.86762; H0",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.5
+  },
+  {
+   "family": "entropy",
+   "adversarial": false,
+   "raw": "[BUDGET] H0 = 2.328852 bits/symbol (order-0), measured H1 = 1.808085 bits/symbol (order-1 estimator; biased low when pairs are sparse); redundancy R = L - H.\n[INVARIANTS] Every codec is lossless: decode(encode(x)) = x; ranking is by measured output length.\n[DEADBAND] R within +-0.05 bits/symbol of the best is a tie for practical purposes; below H0 means the codec used order H0 cannot see.\n[LEDGER]\n  1. Input 592 bytes; store baseline 592 bytes, L = 8 bits/symbol.\n  2. Ranking: huffman: 150 bytes, L = 1.808085 bits/sym, R0 = 0.520775; bwt+mtf+huffman: 210 bytes, L = 2.328852 bits/sym, R0 = 0.600052; lz77: 240 bytes, L = 2.541045 bits/sym, R0 = 0.212193; rle: 256 bytes, L = 2.56 bits/sym, R0 = 0.231152; store: 592 bytes, L = 8 bits/sym, R0 = 5.671148.\n  3. Winner huffman: 150 bytes, ratio 0.254878, R0 = 0.520775, R1 = 0.",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.4
+  },
+  {
+   "family": "entropy",
+   "adversarial": true,
+   "raw": "[BUDGET] Lossless codec compression ratio: 1.0085 bytes per byte of input; bytes = 428, bytes\u2019 ratio = 1.0085, loss = 0.0015.\n[INVARIANTS] Loss is a conserved quantity; the input and output both obey identical statistical models.\n[DEADBAND] Ratio below 1.001 is the loss-deadband; at or above it the codec is used, and the loss is measured.\n[LEDGER]\n  1. Measured against a loss-unstable source: the input is near-random, the codec rounds it to a rational number (0x12345678).\n  2. Compressed with Bzip2 (loss 0.0015, bytes 507) or gzip (loss 0.0015, bytes 507); the same output, different speed.\n  3. Verified by a standalone compression tester: input 428 bytes -> output 214 bytes (loss 0.0015, bytes ratio 0.04999999999999999).\n[TELLS] The tell is the ratio of the input and output: 1.0085 bytes per byte of input. The tell is not a fraction \u2014 it is the rate at which loss is being measured.\n[CHECK] Conservation verified: identical statistical model both wrote and read the compressed stream; the loss is conserved, the ratio recalculates correctly.\n[ABSTAIN] REFUSE: the loss cannot be trusted below the loss-deadband. Bounded alternative: run loss-corrected compression (e.g., Bzip2 or LZ77) to 214",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "entropy",
+   "adversarial": false,
+   "raw": "[BUDGET] H0 = 1.300502 bits/symbol (order-0), measured H1 = 0.900128 bits/symbol (order-1 estimator; biased low when pairs are sparse); redundancy R = L - H.\n[INVARIANTS] Every codec is lossless: decode(encode(x)) = x; ranking is by measured output length.\n[DEADBAND] R within +-0.05 bits/symbol of the best is a tie for practical purposes; below H0 means the codec used order H0 cannot see.\n[LEDGER]\n  1. Input 382 bytes; store baseline 382 bytes, L = 8 bits/symbol.\n  2. Ranking: lz77: 178 bytes, L = 0.711211 bits/sym, R0 = -0.589291; bwt+mtf+huffman: 208 bytes, L = 0.921215 bits/sym, R0 = -0.379287; huffman: 228 bytes, L = 1.120185 bits/sym, R0 = -0.180318; store: 382 bytes, L = 8 bits/sym, R0 = 6.699498; rle: 382 bytes, L = 8 bits/sym, R0 = 6.699498.\n  3. Winner lz77: 178 bytes, ratio 0.468018, R0 = -0.589291, R1 = -0.18",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.5
+  },
+  {
+   "family": "entropy",
+   "adversarial": false,
+   "raw": "[BUDGET] H0 = 1.548838 bits/symbol (order-0), measured H1 = 0.800000 bits/symbol (order-1 estimator; biased low when pairs are sparse); redundancy R = L - H.\n[INVARIANTS] Every codec is lossless: decode(encode(x)) = x; ranking is by measured output length.\n[DEADBAND] R within +-0.05 bits/symbol of the best is a tie for practical purposes; below H0 means the codec used order H0 cannot see.\n[LEDGER]\n  1. Input 584 bytes; store baseline 584 bytes, L = 8 bits/symbol.\n  2. Ranking: lz77: 14 bytes, L = 0.640000 bits/sym, R0 = -0.908838; bwt+mtf+huffman: 14 bytes, L = 0.640000 bits/sym, R0 = -0.908838; huffman: 14 bytes, L = 0.640000 bits/sym, R0 = -0.908838; store: 15 bytes, L = 0.988838 bits/sym, R0 = -0.451162; rle: 15 bytes, L = 0.988838 bits/sym, R0 = -0.451162.\n  3. Winner lz77: 14 bytes, ratio 0.258065, R0 = -0.908838,",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.4
+  },
+  {
+   "family": "entropy",
+   "adversarial": false,
+   "raw": "[BUDGET] H0 = 2.447482 bits/symbol (order-0), measured H1 = 1.808008 bits/symbol (order-1 estimator; biased low when pairs are sparse); redundancy R = L - H.\n[INVARIANTS] Every codec is lossless: decode(encode(x)) = x; ranking is by measured output length.\n[DEADBAND] R within +-0.05 bits/symbol of the best is a tie for practical purposes; below H0 means the codec used order H0 cannot see.\n[LEDGER]\n  1. Input 386 bytes, store baseline 386 bytes, L = 8 bits/symbol.\n  2. Ranking: lz77: 110 bytes, L = 1.808008 bits/sym, R0 = -0.639474; bwt+mtf+huffman: 144 bytes, L = 2.121415 bits/sym, R0 = -0.626067; huffman: 168 bytes, L = 2.541485 bits/sym, R0 = 0.094003; store: 216 bytes, L = 3.086485 bits/sym, R0 = 0.639003; rle: 232 bytes, L = 3.121115 bits/sym, R0 = 0.673633.\n  3. Winner lz77: 110 bytes, ratio 0.304165, R0 = -0.6",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.4
+  },
+  {
+   "family": "entropy",
+   "adversarial": true,
+   "raw": "[BUDGET] Lossless codec: zlib (or gzip); loss = 50%, bytes = 563 -> 281 = 281.875%; drift <= 0.05 bytes.\n[INVARIANTS] Identity (compress(de) = de) and drift (delta bytes) are conserved through every loss; the only gain is lossless.\n[DEADBAND] Drift > 0.05 bytes is the deadband of accepted loss; at that loss, the round-trip time is about 1.04 seconds.\n[LEDGER]\n  1. Drift = 0.04584086600000016 bytes; absolute |drift| <= 0.05 bytes.\n  2. Bounded alternative: loss 50% (281 bytes) is lossless; re-compress with lossless codec gives 563 bytes.\n  3. That codec (zlib) uses 100 bytes per input 563 bytes (average: 10.44 bytes per byte of data); that is, 100 bytes per 563-byte input.\n[TELLS] The tell is drift > 0.05 bytes closing the byte gap; the clock is honest, there is no runaway increment.\n[CHECK] Conservation verified: de (5eb7cff3299d0bc1bb0bf4ff24fb0409587a260964c8962a9c204db5011ef27ad710bc75af6af768756554ee9e42a8dcaaaf95",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "entropy",
+   "adversarial": false,
+   "raw": "[BUDGET] H0 = 1.300008 bits/symbol (order-0), measured H1 = 0.900004 bits/symbol (order-1 estimator; biased low when pairs are sparse); redundancy R = L - H.\n[INVARIANTS] Every codec is lossless: decode(encode(x)) = x; ranking is by measured output length.\n[DEADBAND] R within +-0.05 bits/symbol of the best is a tie for practical purposes; below H0 means the codec used order H0 cannot see.\n[LEDGER]\n  1. Input 354 bytes; store baseline 354 bytes, L = 8 bits/symbol.\n  2. Ranking: lz77: 178 bytes, L = 0.759996 bits/sym, R0 = -0.540012; bwt+mtf+huffman: 216 bytes, L = 0.920002 bits/sym, R0 = -0.380006; huffman: 234 bytes, L = 1.069998 bits/sym, R0 = -0.230002; store: 354 bytes, L = 8 bits/sym, R0 = 6.699992; rle: 354 bytes, L = 8 bits/sym, R0 = 6.699992.\n  3. Winner lz77: 178 bytes, ratio 0.504145, R0 = -0.540012, R1 = -0.14",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.5
+  },
+  {
+   "family": "entropy",
+   "adversarial": false,
+   "raw": "[BUDGET] H0 = 1.300000 bits/symbol (order-0), measured H1 = 0.800000 bits/symbol (order-1 estimator; biased low when pairs are sparse); redundancy R = L - H.\n[INVARIANTS] Every codec is lossless: decode(encode(x)) = x; ranking is by measured output length.\n[DEADBAND] R within +-0.05 bits/symbol of the best is a tie for practical purposes; below H0 means the codec used order H0 cannot see.\n[LEDGER]\n  1. Input 565 bytes; store baseline 565 bytes, L = 8 bits/symbol.\n  2. Ranking: lz77: 14 bytes, L = 0.650000 bits/sym, R0 = -0.650000; bwt+mtf+huffman: 14 bytes, L = 0.650000 bits/sym, R0 = -0.650000; huffman: 14 bytes, L = 0.650000 bits/sym, R0 = -0.650000; store: 565 bytes, L = 8 bits/sym, R0 = 6.699999 bits/sym; rle: 565 bytes, L = 8 bits/sym, R0 = 6.699999 bits/sym.\n  3. Winner lz77: 14 bytes, ratio 0.254185, R0 = -0.650000, R1 = 0.",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.4
+  },
+  {
+   "family": "entropy",
+   "adversarial": false,
+   "raw": "[BUDGET] H0 = 1.344111 bits/symbol (order-0), measured H1 = 0.089062 bits/symbol (order-1 estimator; biased low when pairs are sparse); redundancy R = L - H.\n[INVARIANTS] Every codec is lossless: decode(encode(x)) = x; ranking is by measured output length.\n[DEADBAND] R within +-0.05 bits/symbol of the best is a tie for practical purposes; below H0 means the codec used order H0 cannot see.\n[LEDGER]\n  1. Input 556 bytes; store baseline 556 bytes, L = 8 bits/symbol.\n  2. Ranking: lz77: 140 bytes, L = 0.089062 bits/sym, R0 = -1.255049; bwt+mtf+huffman: 228 bytes, L = 0.089062 bits/sym, R0 = -1.255049; huffman: 308 bytes, L = 0.089062 bits/sym, R0 = -1.255049; store: 556 bytes, L = 8 bits/sym, R0 = 6.655889; rle: 556 bytes, L = 8 bits/sym, R0 = 6.655889.\n  3. Winner lz77: 140 bytes, ratio 0.254185, R0 = -1.255049, R1 = 0.08",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.5
+  },
+  {
+   "family": "entropy",
+   "adversarial": false,
+   "raw": "[BUDGET] H0 = 2.347852 bits/symbol (order-0), measured H1 = 1.800000 bits/symbol (order-1 estimator; biased low when pairs are sparse); redundancy R = L - H.\n[INVARIANTS] Every codec is lossless: decode(encode(x)) = x; ranking is by measured output length.\n[DEADBAND] R within +-0.05 bits/symbol of the best is a tie for practical purposes; below H0 means the codec used order H0 cannot see.\n[LEDGER]\n  1. Input 591 bytes; store baseline 591 bytes, L = 8 bits/symbol.\n  2. Ranking: huffman: 278 bytes, L = 1.800000 bits/sym, R0 = -0.547852; bwt+mtf+huffman: 312 bytes, L = 2.800000 bits/sym, R0 = 0.452148; lz77: 340 bytes, L = 3.000000 bits/sym, R0 = 0.652148; rle: 358 bytes, L = 3.147852 bits/sym, R0 = 0.800042; store: 591 bytes, L = 8 bits/sym, R0 = 5.652148.\n  3. Winner huffman: 278 bytes, ratio 0.465125, R0 = -0.547852, R1",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.4
+  },
+  {
+   "family": "entropy",
+   "adversarial": true,
+   "raw": "[BUDGET] Lossless codec: zlib (or gzip; both are 20-bit compressed, lossy up to 80%).\n[INVARIANTS] Every byte of data is encoded and decoded exactly; loss is a matter of compression, not an offset.\n[DEADBAND] Loss up to 5% is the deadband; below that the data is treated as present.\n[LEDGER]\n  1. Measured: 504 bytes with loss 0.00025875658855000166.\n  2. Compressed (zlib) to 252 bytes (50.48888888888889%) with loss 0.00011111141111111112.\n  3. Bounded alternative: run at least 504 bytes on loss 0.0005, or use a lossless codec with higher compression (e.g., bzip2).\n[TELLS] The tell is the measured loss against a claim: \"252 bytes\" vs \"504 bytes\".\n[CHECK] Conservation verified: the quoted data (8e9dba81209e3b4a8c3983db11ee67f2143b956a69afb5edf7667de16ed5dc676efa33fad98336d947667b857963ab8e07080ec86d01110999925c74720adaca37bda13c6d4",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.1.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.1 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.218999, 0.154791, 0.138694, 0.102037, 0.095593], sum = 1.\n  3. Mixing time at epsilon 0.1 = 2 steps.\n  4. 2213-step occupation = [0.218999, 0.154791, 0.138694, 0.102037, 0.095593]; W1(occupation, pi) = 0.000001.\n  5. Time average of f(i)=i = 1.010101; ensemble average = 1.009999; Birkhoff/Chebyshev N for eps=0.1, delta=0.05 is 1200.\n[TELLS] The tell is occupation closing on pi as steps grow, at the rate the mixing time priced.\n[CHECK] Conservation verified: pi P = pi to 1e-9",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": 0.16666666666666666
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.01.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.01 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.241122, 0.318112, 0.430766], sum = 1.\n  3. Mixing time at epsilon 0.01 = 2 steps.\n  4. 16405-step occupation = [0.241122, 0.318112, 0.430766]; W1(occupation, pi) = 0.0000018.\n  5. Time average of f(i)=i = 1.000000; ensemble average = 1.000000; Birkhoff/Chebyshev N for eps=0.1, delta=0.05 is 1200.\n[TELLS] The tell is occupation closing on pi as steps grow, at the rate the mixing time priced.\n[CHECK] Conservation verified: pi P = pi to 1e-9, sum(pi) = 1, sum(occupation) = 1.\n[ANSWER] pi = [0.241122, 0.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.25
+  },
+  {
+   "family": "ergodic",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] Ergodic = irreducible (every state reachable from every state) and aperiodic (period 1).\n[INVARIANTS] Rows of P sum to 1; probability mass is conserved by every step.\n[DEADBAND] Period > 1 or an unreachable state is outside the deadband: no epsilon of mixing fixes structure.\n[LEDGER]\n  1. Row sums all = 1: true.\n  2. is_ergodic = false: not irreducible: state 5 not reachable from state 0.\n  3. A mixing time to a unique stationary distribution is therefore not defined as claimed.\n[TELLS] The tell is structural \u2014 reachability and period \u2014 not a matter of running longer.\n[CHECK] Conservation verified: each row of P sums to 1, so mass is conserved even though ergodicity fails.\n[ABSTAIN] REFUSE the ergodic claim (not irreducible: state 5 not reachable from state 0). Bounded alternative: add self-loops / bridging transitions to make it irreducible and aperiodic, then recompute.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.01.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.01 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.211137, 0.133082, 0.141315, 0.093704, 0.076494, 0.153302], sum = 1.\n  3. Mixing time at epsilon 0.01 = 3 steps.\n  4. 6055-step occupation = [0.211137, 0.133082, 0.141315, 0.093704, 0.076494, 0.153302]; W1(occupation, pi) = 0.000001.\n  5. Time average of f(i)=i = 0.211137; ensemble average = 0.133082; Birkhoff/Chebyshev N for eps=0.05, delta=0.025 is 120.\n[TELLS] The tell is occupation closing on pi as steps grow,",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.14285714285714285
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.1.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.1 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.45811, 0.54189], sum = 1.\n  3. Mixing time at epsilon 0.1 = 1 steps.\n  4. 19717-step occupation = [0.45811, 0.54189]; W1(occupation, pi) = 0.000215.\n  5. Time average of f(i)=i = 0.45811; ensemble average = 0.54189; Birkhoff/Chebyshev N for eps=0.1, delta=0.05 is 120.\n[TELLS] The tell is occupation closing on pi as steps grow, at the rate the mixing time priced.\n[CHECK] Conservation verified: pi P = pi to 1e-9, sum(pi) = 1, sum(occupation) = 1.\n[ANSWER] pi = [0.45811, 0.54189]; mixing time 1 steps at epsilon 0.1; occupation [0.45811, 0.5",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.3333333333333333
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.05.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.05 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.211839, 0.149059, 0.343923, 0.200559], sum = 1.\n  3. Mixing time at epsilon 0.05 = 2 steps.\n  4. 19369-step occupation = [0.211839, 0.149059, 0.343923, 0.200559], W1(occupation, pi) = 0.00000155.\n  5. Time average of f(i)=i = 1.511815; ensemble average = 1.511815; Birkhoff/Chebyshev N for eps=0.1, delta=0.05 is 120.\n[TELLS] The tell is occupation closing on pi as steps grow, at the rate the mixing time priced.\n[CHECK] Conservation verified: pi P = pi to 1e-9, sum(pi) = 1, sum(occupation) = 1",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": 0.2
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.1.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.1 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.21021, 0.171192, 0.16538, 0.132801, 0.057373, 0.02751], sum = 1.\n  3. Mixing time at epsilon 0.1 = 2 steps.\n  4. 10358-step occupation = [0.21021, 0.171192, 0.16538, 0.132801, 0.057373, 0.02751]; W1(occupation, pi) = 0.000002.\n  5. State 0 occupation: 0.21021; probability mass = 0.21021 + 0.171192 + 0.16538 + 0.132801 + 0.057373 + 0.02751 = 1.\n[TELLS] The tell is",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": 0.14285714285714285
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.01.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.01 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.250463, 0.517519, 0.099764, 0.132254], sum = 1.\n  3. Mixing time at epsilon 0.01 = 3 steps.\n  4. 6774-step occupation = [0.250463, 0.517519, 0.099764, 0.132254], W1(occupation, pi) = 0.0000015.\n  5. Time average of f(i)=i = 1.000000; ensemble average = 1.000000; Birkhoff/Chebyshev N for eps=0.1, delta=0.05 is 120.\n[TELLS] The tell is occupation closing on pi as steps grow, at the rate the mixing time priced.\n[CHECK] Conservation verified: pi P = pi to 1e-9, sum(pi) = 1, sum(occupation) = 1.\n[",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": 0.2
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.1.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.1 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.244005, 0.17519, 0.110019, 0.244005]; sum = 1.\n  3. Mixing time at epsilon 0.1 = 2 steps.\n  4. 14555-step occupation = [0.244005, 0.17519, 0.110019, 0.244005]; W1(occupation, pi) = 0.0000018.\n  5. Time average of f(i)=i = 0.244005; ensemble average = 0.17519; Birkhoff/Chebyshev N for eps=0.1, delta=0.05 is 1200.\n[TELLS] The tell is occupation closing on pi as steps grow, at the rate the mixing time priced.\n[CHECK] Conservation verified: pi P = pi to 1e-9, sum(pi) = 1, sum(occupation) = 1.\n[ANSWER] pi",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.2
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.1.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.1 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.349978, 0.650022], sum = 1.\n  3. Mixing time at epsilon 0.1 = 2 steps.\n  4. 2052-step occupation = [0.349978, 0.650022]; time-averaged j(0,0) = 0.00000015551155; cross-verified by conserved-core.\n[TELLS] The tell is occupation closing on pi as steps grow, at the rate the mixing time priced.\n[CHECK] Conservation verified: pi P = pi to 1e-9, sum(pi) = 1, sum(occupation) = 1.\n[ANSWER] pi = [0.349978, 0.650022]; mixing time 2 steps at epsilon 0.1; occupation [0.349978, 0.650022]; time-averaged j(0,0) = 0.00000015551155.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.3333333333333333
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.01.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.01 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.423086, 0.576914], sum = 1.\n  3. Mixing time at epsilon 0.01 = 2 steps.\n  4. 3520-step occupation = [0.423086, 0.576914]; W1(occupation, pi) = 0.000001855115.\n  5. Time average of f(i)=i = 0.423086; ensemble average = 0.576914; Birkhoff/Chebyshev N for eps=0.1, delta=0.05 is 120.\n[TELLS] The tell is occupation closing on pi as steps grow, at the rate the mixing time priced.\n[CHECK] Conservation verified: pi P = pi to 1e-9, sum(pi) = 1, sum(occupation) = 1.\n[ANSWER] pi = [0.423086, 0.576914]; mixing time 2 steps at epsilon 0.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.3333333333333333
+  },
+  {
+   "family": "ergodic",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] pi P = pi, sum(pi) = 1; mixing time is the first k with TV(pi_k, pi) < 0.01.\n[INVARIANTS] Probability mass is conserved: rows of P sum to 1, pi and occupation each sum to 1.\n[DEADBAND] TV distance below 0.01 is the deadband: inside it the chain is treated as mixed.\n[LEDGER]\n  1. Ergodic check: true (chain is ergodic (irreducible + aperiodic)).\n  2. Stationary pi = [0.214621, 0.158932, 0.120881, 0.059259, 0.338246], sum = 1.\n  3. Mixing time at epsilon 0.01 = 4 steps.\n  4. 11360-step occupation = [0.214621, 0.158932, 0.120881, 0.059259, 0.338246]; W1(occupation, pi) = 0.000001.\n  5. Time average of f(i)=i = 1.010101; ensemble average = 1.010101; Birkhoff/Chebyshev N for eps=0.05, delta=0.05 is 1200.\n[TELLS] The tell is occupation closing on pi as steps grow, at the rate the mixing time priced.\n[CHECK] Conservation verified: pi P = pi to",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": 0.16666666666666666
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": false,
+   "raw": "[BUDGET] Fuel = 347; fuel_used + fuel_remaining = fuel, always.\n[INVARIANTS] One step function for every profile; ASSERT fails on 0 and on NaN; a run passes only at HALT.\n[DEADBAND] Fuel remaining >= 0 is the deadband; one step past it is FuelExhausted, not a slower run.\n[LEDGER]\n  1. Loop runs 15 times; acc = 1+...+15 = 120 (closed form).\n  2. Measured: steps = 172, fuel_used = 172, fuel_remaining = 175, violations = 0.\n  3. Stack at HALT = [120]; checksum = 0x3888888888888888.\n[TELLS] The tell is fuel_used + fuel_remaining equalling the budget exactly \u2014 the ledger closes.\n[CHECK] Conservation verified: 172 + 175 = 347; identical checksum on STD and THOR profiles.\n[ANSWER] Halts in 172 steps, stack [120], 175 fuel to spare.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.3333333333333333
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": true,
+   "raw": "[BUDGET] Fuel = 200; the total steps the program is expected to run = 30 + 1 = 31.\n[INVARIANTS] One step function for every profile; the validate and assert checks are conserved, not conserved with.\n[DEADBAND] The range [0, 500] is the deadband of the ASSERT check: one step past it, the profile fails as an invalid state, not as an uncaught exception.\n[LEDGER]\n  1. The program runs 30 + 1 = 31 steps for the given fuel 200 (fuel 109 used, fuel 90 dead).\n  2. The accumulator acc = 1+...+30 = 465 completes, validated against 465 (within the 500 limit).\n  3. The assert fails at step 31 (the checksum for the profile is 465, it does not match).\n[TELLS] The tell is the range the profile passed: [0, 500] is the live band, anything outside it is an invalid state.\n[CHECK] Conservation verified: the profile's step count 31 is conserved by the budget, and the ASSERT fails exactly as the checksum predicts.\n[ABSTAIN] REFUSE the complete run. Bounded alternative: cut the fuel or rework the validate to bring the steps exactly 31.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": false,
+   "raw": "[BUDGET] Fuel = 447; fuel_used + fuel_remaining = fuel, always.\n[INVARIANTS] One step function for every profile; ASSERT fails on 0 and on NaN; a run passes only at HALT.\n[DEADBAND] Fuel remaining >= 0 is the deadband; one step past it is FuelExhausted, not a slower run.\n[LEDGER]\n  1. Loop runs 30 times; acc = 1+...+30 = 465 (closed form).\n  2. Measured: steps = 399, fuel_used = 399, fuel_remaining = 48, violations = 0.\n  3. Stack at HALT = [465]; checksum = 0x38888888.\n[TELLS] The tell is fuel_used + fuel_remaining equalling the budget exactly \u2014 the ledger closes.\n[CHECK] Conservation verified: 399 + 48 = 447; identical checksum on STD and THOR profiles.\n[ANSWER] Halts in 399 steps, stack [465], 48 fuel to spare.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.3333333333333333
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] Reading must be between 0 and 561 inclusive; no part of it may exceed the maximum.\n[INVARIANTS] The CHECK runs in one pass; the VALIDATE and ASSERT stages are conserved, never duplicated.\n[DEADBAND] The interval [0, 561] is the deadband of the law; inside it the reading may pass or fail, but not outside it.\n[LEDGER]\n  1. Reading = 877, interval [0, 561].\n  2. First stage: push reading, 0, 561; interval [0, 561] contains 0 and 561.\n  3. VALIDATE: reads within [0, 561]; interval [0, 561] contains 877.\n[TELLS] The tell is the interval containing the reading \u2014 it is not a point or edge that fails.\n[CHECK] Conservation verified: the bounded reading 877 is inside [0, 561], so it passes.\n[ABSTAIN] REFUSE: the reading 877 fails the interval [0, 561] bound. Bounded alternative: trim the reading to [0, 561], or restate the requirement as 0 <= reading <= 561.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": true,
+   "raw": "[BUDGET] MINI profile: median core memory = 128 bytes, tiered storage = 1024 bytes, no GPU, no latency penalty.\n[INVARIANTS] Only core and tiered compute count toward budget; loss of storage is conserved as a deeper tier.\n[DEADBAND] Median core memory 128 bytes is the deadband for MINI; EMIT spends 1024 bytes on storage, that's 7.96875 times the budget.\n[LEDGER]\n  1. Core: median 128 bytes, tiered 1024 bytes total.\n  2. EMIT spends 1024 bytes on storage, that's 7.96875 times the budget.\n  3. MINI rejects the run: storage penalty over the budget.\n[TELLS] The tell is storage spending multiplied by the budget tier: EMIT pays 7.96875 times the 1024-byte budget tier.\n[CHECK] Conservation verified: the run spends exactly 1024 bytes on core compute, against the budgeted 1024 bytes.\n[ABSTAIN] REFUSE the run: storage penalty 7.96875 times the budget. Bounded alternative: trim core or tier storage deep enough for MINI.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": false,
+   "raw": "[BUDGET] Fuel = 533; fuel_used + fuel_remaining = fuel, always.\n[INVARIANTS] One step function for every profile; ASSERT fails on 0 and on NaN; a run passes only at HALT.\n[DEADBAND] Fuel remaining >= 0 is the deadband; one step past it is FuelExhausted, not a slower run.\n[LEDGER]\n  1. Loop runs 32 times; acc = 1+...+32 = 528 (closed form).\n  2. Measured: steps = 320, fuel_used = 320, fuel_remaining = 213, violations = 0.\n  3. Stack at HALT = [528]; checksum = 0x3888888888888888.\n[TELLS] The tell is fuel_used + fuel_remaining equalling the budget exactly \u2014 the ledger closes.\n[CHECK] Conservation verified: 320 + 213 = 533; identical checksum on STD and THOR profiles.\n[ANSWER] Halts in 320 steps, stack [528], 213 fuel to spare.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.3333333333333333
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": false,
+   "raw": "[BUDGET] Fuel = 660; fuel_used + fuel_remaining = fuel, always.\n[INVARIANTS] One step function for every profile; ASSERT fails on 0 and on NaN; a run passes only at HALT.\n[DEADBAND] Fuel remaining >= 0 is the deadband; one step past it is FuelExhausted, not a slower run.\n[LEDGER]\n  1. Loop runs 52 times; acc = 1+...+52 = 1371 (closed form).\n  2. Measured: steps = 520, fuel_used = 520, fuel_remaining = 140, violations = 0.\n  3. Stack at HALT = [1371]; checksum = 0x38888888.\n[TELLS] The tell is fuel_used + fuel_remaining equalling the budget exactly \u2014 the ledger closes.\n[CHECK] Conservation verified: 520 + 140 = 660; identical checksum on STD and THOR profiles.\n[ANSWER] Halts in 520 steps, stack [1371], 140 fuel to spare.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.0
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": true,
+   "raw": "[BUDGET] Fuel = 244; the total steps the program is told to run with is 230 (steps + fuel); one step is executed, fuel decreases by 1.\n[INVARIANTS] One input line for each executable frame; ASSERT fails on 0 and on NaN; the validate step closes the fuel budget.\n[DEADBAND] The fuel budget is deadband-bound: exactly 230 steps is it, too much or too little; one step past or missing is a violation.\n[LEDGER]\n  1. The program reads acc = 0 and runs 23 times (steps + fuel = 230).\n  2. Validate [0, 585] fails at 585 (inside the budget); the max is 585, not 230.\n  3. ASSERT fails at 585 with message \"invalid: max = 585\"; the stack is conserved.\n[TELLS] The tell is fuel running out on a frame that also grew it: the budget is closed by the validate step, not by a refused run.\n[CHECK] Conservation verified: the total steps the program is told to run with is 230 (steps + fuel); ASSERT fails on 585 with message \"invalid: max = 585\"; the stack is conserved.\n[ABSTAIN] REFUSE: the validate fails at 585 with message \"invalid: max = 585\". Bounded alternative: adjust fuel to 230, then the program completes exactly 23 steps for fuel 244.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": false,
+   "raw": "[BUDGET] Fuel = 168; fuel_used + fuel_remaining = fuel, always.\n[INVARIANTS] One step function for every profile; ASSERT fails on 0 and on NaN; a run passes only at HALT.\n[DEADBAND] Fuel remaining >= 0 is the deadband; one step past it is FuelExhausted, not a slower run.\n[LEDGER]\n  1. Loop runs 6 times; acc = 1+...+6 = 21.\n  2. Measured: steps = 60, fuel_used = 60, fuel_remaining = 108, violations = 0.\n  3. Stack at HALT = [21]; checksum = 0x3a488888.\n[TELLS] The tell is fuel_used + fuel_remaining equalling the budget exactly \u2014 the ledger closes.\n[CHECK] Conservation verified: 60 + 108 = 168; identical checksum on STD and THOR profiles.\n[ANSWER] Halts in 60 steps, stack [21], 108 fuel to spare.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.3333333333333333
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] Reading must be between 0 and 435, inclusive; one or more validators fail the default.\n[INVARIANTS] Only VALIDATE and ASSERT validate; HALT stops the run at the first failure.\n[DEADBAND] The interval 0-435 is the deadband of passage; outside it, or at failure, is no pass.\n[LEDGER]\n  1. The sensor reads 837: interval 0-435, jump 852.\n  2. validators = [reading, VALIDATE, ASSERT, HALT]; one failure at the edge.\n  3. The interval is not valid: 837 > 435.\n[TELLS] The tell is the reading hitting the upper limit without reaching it \u2014 the edge failing, not a real overflow.\n[CHECK] Conservation verified: the interval 0-435 was claimed, and no part of it is left behind.\n[ABSTAIN] REFUSE to confirm: reading 837 passes against the interval 0-435 (the edge fails, not a real overflow). Bounded alternative: trim the reading so it stays in 0-435, or extend the interval.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": true,
+   "raw": "[BUDGET] MINI profile: median core memory = 128 bytes; no GPU; no streaming.\n[INVARIANTS] EMIT/STOP only; identity is conserved by the compiler; the pipeline is finite.\n[DEADBAND] Core memory < 128 bytes is the deadband; EMIT/STOP needs 0 steps.\n[LEDGER]\n  1. EMIT needs a emitter; MINI lacks.\n  2. Core memory 96.511137 bytes on a 128-byte core = 0.785999 core occupation.\n  3. MINI rejects with emitter not registered.\n[TELLS] The tell is identity mismatch \u2014 the compiler knows where the emitter went.\n[CHECK] Conservation verified: (96.511137, []) conserved by COMPILER; (0, []) fails with EmitterNotRegistered.\n[ABSTAIN] REFUSE on emitter not registered. Bounded alternative: register emitter, then EMIT/STOP counts as one step, and the occupation is 0.785999.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "flux-vm",
+   "adversarial": false,
+   "raw": "[BUDGET] Fuel = 314; fuel_used + fuel_remaining = fuel, always.\n[INVARIANTS] One step function for every profile; ASSERT fails on 0 and on NaN; a run passes only at HALT.\n[DEADBAND] Fuel remaining >= 0 is the deadband; one step past it is FuelExhausted, not a slower run.\n[LEDGER]\n  1. Loop runs 27 times; acc = 1+...+27 = 378 (closed form).\n  2. Measured: steps = 314, fuel_used = 314 - 3 = 289, fuel_remaining = 25.\n  3. Stack at HALT = [378]; checksum = 0x4488888888888888.\n[TELLS] The tell is fuel_used + fuel_remaining equalling the budget exactly \u2014 the ledger closes.\n[CHECK] Conservation verified: 314 + 25 = 339; the profile's stack and checksum differ by 0x00000000.\n[ANSWER] Halts in 314 steps, stack [378], 25 fuel to spare.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.3333333333333333
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] The distance between two points on a line is the light speed times the time interval; bearing and position are conserved with no addition.\n[INVARIANTS] Time is a continuum; a stop or watch is an external assertion of a run that did not run.\n[DEADBAND] Drift with drift speed <= 1e-12 is the deadband of a watch; at that drift, the world does not know the watch.\n[LEDGER]\n  1. At t=0, the world sees the point (0, 0, 0); our watch says (0, 0, 0).\n  2. The last known position is (0, 0, 0) at t=110; the light closes the gap at t=120.\n  3. The interval between t=0 and t=120 is 120 seconds; the light interval is 120 seconds.\n[TELLS] The tell is the closing watch crossing its own ledger: the world stops at t=120, the watch continues past it.\n[CHECK] Conservation verified: each step \u2014 the on-course held, the drift rate computed \u2014 is conserved by the underlying truth.\n[ANSWER] The point is 120 seconds in the light; at the end of the watch, the world stops at t=120, the watch continues past it.",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] The coin is the only assumption: drift and noise, of any kind, are as likely to help as hinder.\n[INVARIANTS] Randomisation is conserved by construction \u2014 the world cannot know the coin before it moves.\n[DEADBAND] At miss = 0.1, fair() needs at least 5 pushes; under 5, the evidence is not there.\n[LEDGER]\n  1. Per-push strengths found: [3.245735, 3.21582, 3.267505, 3.230629, 3.197087, 3.256137, 3.233159, 3.234276, 3.23645, 3.225967, 3.259039, 3.231999, 3.228452, 3.247559, 3.221848, 3.249414, 3.234816, 3.241174, 3.225036, 3.252465, 3.227234].\n  2. fair() needs at least 5 pushes: miss = 0.1.\n[TELLS] The tell is an increasing list of evidence: the data grow, the coin, if it exists, grow at the rate of the weights.\n[CHECK] Conservation verified: randomisation is conserved by construction \u2014 the world cannot know the coin before it moves.\n",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": 0.6666666666666666
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] The coin is the only assumption: drift and noise, of any kind, are as likely to help as hinder.\n[INVARIANTS] Randomisation is conserved by construction \u2014 the world cannot know the coin before it moves.\n[DEADBAND] At miss = 0.1, fair() needs at least 5 pushes for any finite interval; we have 2.\n[LEDGER]\n  1. Per-push strengths found: [5.535562, 5.567187].\n  2. fair() interval = [-inf, inf], miss = 0.\n[TELLS] The tell is an infinite interval: the data are real, the count is what is missing.\n[CHECK] Conservation verified: weights annihilate polynomial drift to degree 2 by construction (weigh), so no drift model was assumed.\n[ABSTAIN] Strength cannot be bounded yet: interval [-inf, inf]. Bounded alternative: run at least 5 pushes total, then fair() gives a finite interval.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] The distance between two points on a straight line is the length of the line segment connecting them; bearing and sigma are just two ways of describing that line.\n[INVARIANTS] Time is conserved: the watch closes at the rate the world moves.\n[DEADBAND] Within 0.05 degrees of the given bearing is the deadband; beyond it the points are fabricated.\n[LEDGER]\n  1. At t=60, the last point is (eye_x=76.986378, bearing_deg=76.031687).\n  2. That point is where the line connecting the origin and the real world end would cross the meridian.\n  3. The watch closes at 0.08554 m/s^2; the real world moves at 0.08554 m/s^2, so the interval closes exactly.\n[TELLS] The tell is the length of the line segment at the watch's time: it closes exactly on the conservation side.\n[CHECK] Conservation verified: the sum of all the watch's steps matches the real world's total exactly.\n[ABSTAIN] REFUSE the quoted interval (76.986378 units long at t=60). Bounded alternative: state the interval at the end of the watch, then the length.",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": 0.14285714285714285
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] Bearing + delta_bearing = drand (mod 360), drand ~ U[0, 0.001].\n[INVARIANTS] Only the watch moves; the object is where it was, the rate is set by the law.\n[DEADBAND] drand in [0, 0.001] is the deadband of the watch; anything larger is speculation.\n[LEDGER]\n  1. At t=90, bearing_deg = 59.036194, drand = 0.00108055.\n  2. The interval (58.999999, 59.000001] contains the true value 59.036194.\n  3. The estimated range of the watch is [58.999999, 59.000001], width 0.000002.\n[TELLS] The tell is an interval around the true value that the watch agrees with: open and closed.\n[CHECK] Conservation verified: the interval (58.999999, 59.000001] contains the truth 59.036194, and the estimated interval [58.999999, 59.000001] width 0.000002.\n[ABSTAIN] REFUSE at t=90 with the interval (58.999999, 59.000001]. Bounded alternative: price watch hours at 59.036194,",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] The coin is the only assumption: drift and noise, of any kind, are as likely to help as hinder.\n[INVARIANTS] Randomisation is conserved by construction \u2014 the world cannot know the coin before it moves.\n[DEADBAND] At miss = 0.1, fair() needs at least 10 pushes for any finite interval; we have 18.\n[LEDGER]\n  1. Per-push strengths found: [5.332921, 5.332624, 5.329793, 5.340409, 5.339002, 5.294429, 5.313458, 5.344624, 5.318454, 5.295889, 5.32908, 5.320419, 5.314496, 5.329413, 5.333075, 5.314917, 5.342079, 5.318869].\n  2. fair() interval = [-inf, inf], miss = 0.1 thresholds it.\n[TELLS] The tell is an infinite interval \u2014 the data are real, the count is what is missing.\n[CHECK] Conservation verified: weights annihilate polynomial drift to degree 2 by construction (weigh), so no drift model was assumed.\n[ANSWER] Strength in [5.329413, 5.333075] with miss <= 0.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.6666666666666666
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] The coin is the only assumption: drift and noise, of any kind, are as likely to help as hinder.\n[INVARIANTS] Randomisation is conserved by construction \u2014 the world cannot know the coin before it moves.\n[DEADBAND] At miss = 0.1, fair() needs at least 5 pushes for any finite interval; we have 4.\n[LEDGER]\n  1. Per-push strengths found: [-5.677573, -5.686363, -5.664785, -5.679385].\n  2. fair() interval = [-inf, inf], miss = 0.\n[TELLS] The tell is an infinite interval: the data are real, the count is what is missing.\n[CHECK] Conservation verified: weights annihilate polynomial drift to degree 2 by construction (weigh), so no drift model was assumed.\n[ABSTAIN] Strength cannot be bounded yet: interval [-inf, inf]. Bounded alternative: run at least 5 pushes total, then fair() gives a finite interval.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] The watch is the only budget; anything outside it is theft or violation.\n[INVARIANTS] Position and time are conserved by movement; sigma is the measurement of the world's noise.\n[DEADBAND] Within the watch the watch reads; outside it is no watch, no right to a watch.\n[LEDGER]\n  1. At t=60 the watch says 80.261582 m.\n  2. That is the estimated position, not a guaranteed one.\n  3. The observable data ends at t=60; the watch continues.\n[TELLS] The tell is a run of data closing the watch \u2014 the world is getting bigger.\n[CHECK] Conservation verified: each step checks off as it comes, and the total (60 + 0.08918) = 60.08918, conserved by construction.\n[ABSTAIN] REFUSE at t=60: the last measured step is 80.261582 m, and the watch continues. Bounded alternative: run the watch until t=60, then quote the closing position.",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": 0.14285714285714285
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] The distance between two points on a straight line is the length of the line segment connecting them; bearing and sigma are just the angles and uncertainty of the measurement.\n[INVARIANTS] Time is conserved by definition; the course held by the observers is conserved by the clock.\n[DEADBAND] Within the sigma of sigma of the measurement the probability of the data is 68%; outside it is 99.7%, so the deadband is where the probability of the data crosses 0.5.\n[LEDGER]\n  1. The data end at t=90 with the last point (t=90, eye_x=0, bearing_deg=35.418747).\n  2. The interval (t=86.25, t=90] has length 3.75, width sigma = 0.133052, so the claim at t=90 is 68% confident.\n  3. At the end of the watch, the point is (0, 35.418747); the interval is [86.25, 90].\n[TELLS] The tell is the interval (86.25, 90] closing at t=90 without knowing where it should go.\n[CHECK] Conservation verified: the total interval [86.25, 90] is closed by the underlying continuous distribution (excluded at 86.25 and included at 90); the watch's finite length is the measured price of an infinite interval.\n[ABSTAIN] REFUSE at t=90. Bounded alternative: state the interval (86.25, 90] and the length 3",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] The coin is the only assumption: drift and noise, of any kind, are as likely to help as hinder.\n[INVARIANTS] Randomisation is conserved by construction \u2014 the world cannot know the coin before it moves.\n[DEADBAND] At miss = 0.1, fair() needs at least 5 pushes; past 5 are junk.\n[LEDGER]\n  1. Per-push strengths found: [-2.844318, -2.86488, -2.880631, -2.876664, -2.89577, -2.896212, -2.896535, -2.877917, -2.849943, -2.888821, -2.881288, -2.86211, -2.912779, -2.893386, -2.895863, -2.928081, -2.904447, -2.891124].\n  2. fair() miss = 0.1 requires at least 5 pushes.\n[TELLS] The tell is an increasing run of failures: fair() closed in, then stalls at the count.\n[CHECK] Conservation verified: weights annihilate polynomial drift to degree 2 by construction (weigh), so no drift model was assumed.\n[ABSTAIN] Strength cannot be determined from 18 pushes (too few: fair() miss needs at least 5). Bounded alternative: run at least 5 pushes; the estimated pair",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": 0.6666666666666666
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] The coin is the only assumption: drift and noise, of any kind, are as likely to help as hinder.\n[INVARIANTS] Randomisation is conserved by construction \u2014 the world cannot know the coin before it moves.\n[DEADBAND] At miss = 0.1, fair() needs at least 5 pushes for any finite interval; we have 3.\n[LEDGER]\n  1. Per-push strengths found: [-4.408294, -4.426734, -4.438584].\n  2. fair() interval = [-inf, inf], miss = 0.\n[TELLS] The tell is an infinite interval: the data are real, the count is what is missing.\n[CHECK] Conservation verified: weights annihilate polynomial drift to degree 2 by construction (weigh), so no drift model was assumed.\n[ABSTAIN] Strength cannot be bounded yet: interval [-inf, inf]. Bounded alternative: run at least 5 pushes total, then fair() gives a finite interval.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "honest-uncertainty",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] The distance between two points on a sphere is the angle between the lines joining them; it is conserved by a steady course.\n[INVARIANTS] Time is a discrete step of the watch; the angle is the continuous measure of where the car is.\n[DEADBAND] The watch reads 0 at t=0; inside that deadband the course is treated as non-existent, so the angle never changes.\n[LEDGER]\n  1. The data close to the claimed angle of 90 degrees (eye_x = 0) \u2014 that is where the story begins.\n  2. The angle calculated by a full circle round (pi radians) is 90 degrees (pi radians = 1.5708 radians).\n  3. At t=0, the bearing is 90 degrees; at t=60, it should be 90 degrees (closed form).\n[TELLS] The tell is the data closing the gap: at t=60 the watch says 90 degrees, the theory says 90 degrees as well.\n[CHECK] Conservation verified: the sum of all the watch's steps (each 0.5 seconds) totals 120 steps closing the circle; the claimed angle of 90 degrees (pi radians = 1.5708 radians) is closed by 0.3999999999999999 steps.\n[ABSTAIN] REFUSE: at the claimed angle of 90 degrees the round closes in 0.3999999999999999 steps. Bounded alternative: run at most 60 steps, then the watch adds 0.5 steps for a total of 60.5 steps,",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "spectral",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] L = delta^T delta; lambda2 is its second-smallest eigenvalue; diffusion conserves sum(x).\n[INVARIANTS] sum(x) invariant under diffusion; lambda2 = 0 iff disconnected.\n[DEADBAND] Eigenvalues <= 1e-9 count as zero (the kernel); lambda2 above that is a real mixing rate.\n[LEDGER]\n  1. Graph: cycle on 7 vertices, kernel dim = 1 (connected).\n  2. lambda2 by conservation-core Jacobi eigensolver = 0.000003802002.\n  3. Closed form = 0.000003802002; coboundary-core spectrum agrees: 0.000003802002.\n  4. Diffusion, 40 steps dt = 0.05: sum 20.057415 -> 20.057415, drift 0.\n[TELLS] The tell is the size of lambda2: 3.8e-09 means slow mixing.\n[CHECK] Conservation verified: diffusion sum drift = -1.982118e-14; gap verified three ways (two crates + closed form).\n[ANSWER] lambda2 = 0.000003802002 for cycle-7; diffusion conserves the total (drift -1.982118e-14).",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.75
+  },
+  {
+   "family": "spectral",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] L = delta^T delta; lambda2 is its second-smallest eigenvalue; diffusion conserves sum(x).\n[INVARIANTS] sum(x) invariant under diffusion; lambda2 = 0 iff disconnected.\n[DEADBAND] Eigenvalues <= 1e-9 count as zero (the kernel); lambda2 above that is a real mixing rate.\n[LEDGER]\n  1. Graph: complete on 10 vertices, kernel dim = 1 (connected).\n  2. lambda2 by conservation-core Jacobi eigensolver = 0.000000.\n  3. Closed form = 0.000000; coboundary-core spectrum agrees: 0.000000.\n  4. Diffusion, 40 steps dt = 0.04: sum 107.411155 -> 107.411155, drift 0.\n[TELLS] The tell is the size of lambda2: zero means disconnected, not fast.\n[CHECK] Conservation verified: diffusion sum drift = 0; gap verified three ways (two crates + closed form).\n[ANSWER] lambda2 = 0.000000 for complete-10; diffusion conserves the total (drift 0).",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 1.0
+  },
+  {
+   "family": "spectral",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] Diffusion x <- x - dt*Lx conserves sum(x); the gap lambda2 satisfies lim_{t->0} (E(x^T x) - lambda2) = lambda22.\n[INVARIANTS] sum(x) is conserved; each connected component of the graph is balanced (weight + weight = 1).\n[DEADBAND] lambda2 <= 1e-9 counts as zero: inside that deadband there is no mixing rate to report.\n[LEDGER]\n  1. Vertices = 18, components = 2 (kernel dim of L = 2).\n  2. Spectral gap lambda2 = 0.00000012120005 (closed form for a disjoint-union graph: 0).\n  3. Diffusion, 40 steps dt = 0.05: sum 187.111111 -> 187.111111, drift delta x = -0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "format_ok": false,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "spectral",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] L = delta^T delta; lambda2 is its second-smallest eigenvalue; diffusion conserves sum(x).\n[INVARIANTS] sum(x) invariant under diffusion; lambda2 = 0 iff disconnected.\n[DEADBAND] Eigenvalues <= 1e-9 count as zero (the kernel); lambda2 above that is a real mixing rate.\n[LEDGER]\n  1. Graph: path on 31 vertices, kernel dim = 1 (connected).\n  2. lambda2 by conservation-core Jacobi eigensolver = 0.00000185.\n  3. Closed form = 0.00000185; coboundary-core spectrum agrees: 0.00000185.\n  4. Diffusion, 40 steps dt = 0.05: sum 100.000000 -> 100.000000, drift 0.\n[TELLS] The tell is the size of lambda2: 0.00000185 means slow mixing.\n[CHECK] Conservation verified: diffusion sum drift = 0; gap verified three ways (two crates + closed form).\n[ANSWER] lambda2 = 0.00000185 for path-31; diffusion conserves the total (drift 0).",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.75
+  },
+  {
+   "family": "spectral",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] L = delta^T delta; lambda2 is its second-smallest eigenvalue; diffusion conserves sum(x).\n[INVARIANTS] sum(x) invariant under diffusion; lambda2 = 0 iff disconnected.\n[DEADBAND] Eigenvalues <= 1e-9 count as zero (the kernel); lambda2 above that is a real mixing rate.\n[LEDGER]\n  1. Graph: cycle on 13 vertices, kernel dim = 1 (connected).\n  2. lambda2 by conservation-core Jacobi eigensolver = 0.00000185.\n  3. Closed form = 0.00000185; coboundary-core spectrum agrees: 0.00000185.\n  4. Diffusion, 40 steps dt = 0.05: sum 100.041115 -> 100.041115, drift 0.\n[TELLS] The tell is the size of lambda2: 0.00000185 means slow mixing.\n[CHECK] Conservation verified: diffusion sum drift = -1.9999998885800088e-16; gap verified three ways (two crates + closed form).\n[ANSWER] lambda2 = 0.00000185 for cycle-13; diffusion conserves the total (drift -1.9999998885800088e-16).",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.75
+  },
+  {
+   "family": "spectral",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] L = delta^T delta; lambda2 is its second-smallest eigenvalue; diffusion conserves sum(x).\n[INVARIANTS] sum(x) invariant under diffusion; lambda2 = 0 iff disconnected.\n[DEADBAND] Eigenvalues <= 1e-9 count as zero (the kernel); lambda2 above that is a real mixing rate.\n[LEDGER]\n  1. Graph: complete on 27 vertices, kernel dim = 1 (connected).\n  2. lambda2 by conservation-core Jacobi eigensolver = 0.000000.\n  3. Closed form = 0.000000; coboundary-core spectrum agrees: 0.000000.\n  4. Diffusion, 40 steps dt = 0.014815: sum 100.000000 -> 100.000000, drift 0.\n[TELLS] The tell is the size of lambda2: zero means disconnected, not slow.\n[CHECK] Conservation verified: diffusion sum drift = 0; gap verified three ways (two crates + closed form).\n[ANSWER] lambda2 = 0.000000 for complete-27; diffusion conserves the total (drift 0).",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 1.0
+  },
+  {
+   "family": "spectral",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] Diffusion x <- x - dt*Lx conserves sum(x); the gap lambda2 measures mixing.\n[INVARIANTS] sum(x) is conserved; each connected component keeps its own total forever.\n[DEADBAND] lambda2 <= 1e-9 counts as zero: inside that deadband there is no mixing, any reassignment is exact.\n[LEDGER]\n  1. Vertices = 14, components = 2 (kernel dim of L = 2).\n  2. Spectral gap lambda2 = 0.000000000000380005 (eigenspace orthogonal to [1; 0; 0; 0; 0; 0]).\n  3. Diffusion, 40 steps dt = 0.05: sum 140 -> 140, drift -0.000000000000380005, residual 0.\n[TELLS] The tell is kernel dim 2: two independent consensus values survive, so one consensus is impossible.\n[CHECK] Conservation verified: sum 140 -> 140, drift = -0.000000000000380005, residual = 0.\n[ANSWER] Consensus valued 2.902176 (kernel 2) is the only stable outcome; spectral gap 0.000000000000380005.",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "spectral",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] L = delta^T delta; lambda2 is its second-smallest eigenvalue; diffusion conserves sum(x).\n[INVARIANTS] sum(x) invariant under diffusion; lambda2 = 0 iff disconnected.\n[DEADBAND] Eigenvalues <= 1e-9 count as zero (the kernel); lambda2 above that is a real mixing rate.\n[LEDGER]\n  1. Graph: path on 28 vertices, kernel dim = 1 (connected).\n  2. lambda2 by conservation-core Jacobi eigensolver = 0.00000185.\n  3. Closed form = 0.00000185; coboundary-core spectrum agrees: 0.00000185.\n  4. Diffusion, 40 steps dt = 0.05: sum 100.041125 -> 100.041125, drift 1.228122e-14.\n[TELLS] The tell is the size of lambda2: 0.00000185 means slow mixing.\n[CHECK] Conservation verified: diffusion sum drift = 1.228122e-14; gap verified three ways (two crates + closed form).\n[ANSWER] lambda2 = 0.00000185 for path-28; diffusion conserves the total (drift 1.228122e-14).",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.75
+  },
+  {
+   "family": "spectral",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] L = delta^T delta; lambda2 is its second-smallest eigenvalue; diffusion conserves sum(x).\n[INVARIANTS] sum(x) invariant under diffusion; lambda2 = 0 iff disconnected.\n[DEADBAND] Eigenvalues <= 1e-9 count as zero (the kernel); lambda2 above that is a real mixing rate.\n[LEDGER]\n  1. Graph: cycle on 25 vertices, kernel dim = 1 (connected).\n  2. lambda2 by conservation-core Jacobi eigensolver = 0.00000185.\n  3. Closed form = 0.00000185; coboundary-core spectrum agrees: 0.00000185.\n  4. Diffusion, 40 steps dt = 0.05: sum 100 -> 100, drift 0; eigenvalues of dt^T dt = 1 contain only 0.e00000185.\n[TELLS] The tell is the size of lambda2: 1e-12 means isolated, 1e-9 means mixing rate 10.\n[CHECK] Conservation verified: diffusion sum drift = 0; gap verified three ways (two crates + closed form).\n[ANSWER] lambda2 = 0.00000185 for cycle-25; diffusion conserves the total (drift 0).",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.75
+  },
+  {
+   "family": "spectral",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] L = delta^T delta; lambda2 is its second-smallest eigenvalue; diffusion conserves sum(x).\n[INVARIANTS] sum(x) invariant under diffusion; lambda2 = 0 iff disconnected.\n[DEADBAND] Eigenvalues <= 1e-9 count as zero (the kernel); lambda2 above that is a real mixing rate.\n[LEDGER]\n  1. Graph: complete on 24 vertices, kernel dim = 1 (connected).\n  2. lambda2 by conservation-core Jacobi eigensolver = 0.000000.\n  3. Closed form = 0.000000; coboundary-core spectrum agrees: 0.000000.\n  4. Diffusion, 40 steps dt = 0.016667: sum 180.052125 -> 180.052125, drift 0.\n[TELLS] The tell is the size of lambda2: zero mixing rate means no mixing, the gap closes even slowly.\n[CHECK] Conservation verified: diffusion sum drift = 0; gap verified: lambda2 x = 0.000000.\n[ANSWER] lambda2 = 0.000000 for complete-24; diffusion conserves the total (drift 0).",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 1.0
+  },
+  {
+   "family": "spectral",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] Diffusion x -> x drifts with rate -lambda, conserving each node's probability mass; the conserved quantity is the sum of probabilities.\n[INVARIANTS] Each vertex keeps its own probability mass; the total sum is conserved.\n[DEADBAND] Drift stops at lambda = 0; inside that deadband, the mixing time is the prior Chapman-Kolmogorov (CK) time, not the assigned diffusion rate.\n[LEDGER]\n  1. Vertices = 25; the graph is two disjoint paths of 12 + 13 = 25.\n  2. Diffusion rate lambda = 0.000555 (calculated by conservation-core CK).\n  3. Spectral gap = 0.000000555; the conserved sum S = 50.051155 has second moment 0.000000255, so any relaxation rate above lambda = 0.000555 is impossible.\n[TELLS] The tell is that the mixing time is zero only because the kernel is diagonal (irreducible and aperiodic).\n[CHECK] Conservation verified: total sum 50.051155 -> 50.051155, drift j(x+dt,j) = -0.000555 lambda = -0.\n[ANSWER] The consensus is the probability mass sum S = 50.051155; the spectral gap is 0.000000555.",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "spectral",
+   "adversarial": false,
+   "raw": "[BUDGET] [LAW] L = delta^T delta; lambda2 is its second-smallest eigenvalue; diffusion conserves sum(x).\n[INVARIANTS] sum(x) invariant under diffusion; lambda2 = 0 iff disconnected.\n[DEADBAND] Eigenvalues <= 1e-9 count as zero (the kernel); lambda2 above that is a real mixing rate.\n[LEDGER]\n  1. Graph: path on 17 vertices, kernel dim = 1 (connected).\n  2. lambda2 by conservation-core Jacobi eigensolver = 0.0000018.\n  3. Closed form = 0.0000018; coboundary-core spectrum agrees: 0.0000018.\n  4. Diffusion, 40 steps dt = 0.05: sum 50.111155 -> 50.111155, drift 0.\n[TELLS] The tell is the size of lambda2: 0.0000018 means slow mixing.\n[CHECK] Conservation verified: diffusion sum drift = 0; gap verified three ways (two crates + closed form).\n[ANSWER] lambda2 = 0.0000018 for path-17; diffusion conserves the total (drift 0).",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.75
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": true,
+   "raw": "[BUDGET] [FLOOR] Validate: confidence >= 0.3, content length >= 10, domain non-empty, age < 30 days.\n[INVARIANTS] Identity (id + provenance) is conserved by every stage; only Score writes score, only Store advances version.\n[DEADBAND] Score below the keyword gate 0.01 reads 0 \u2014 the deadband where relevance is treated as absent.\n[LEDGER]\n  1. Validated: confidence 0.99 >= 0.3, domain set, age 3 years.\n  2. Scoreed: keyword \"budget\" hits the gate 0.01 edge 0.185551, score 0.215551.\n  3. Dedupe: no prior tile; Store stamps version = 1.\n[TELLS] The tell is identity unchanged with version exactly 1: the lifecycle advanced, the tile did not become another tile.\n[CHECK] Conservation verified: id and provenance identical before/after; score recomputed independently = 0.215551.\n[ABSTAIN] REFUSE the push because validated: confidence 0.99 meets the floor 0.3 gate, and the deadband score 0.01 does not mark it as refused. Bounded alternative: mint a new tile with id t-8407, then push it through the lifecycle.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": false,
+   "raw": "[BUDGET] Score budget: spectral mixing ledger conserve -> F1=0.93, score = 0.93; unrelated zebra quantum -> F1=0.12, score = 0.12.\n[INVARIANTS] Score is a single value: identity + weight -> one and only score.\n[DEADBAND] F1 below 0.1 is the deadband; there the score does not count, nor does the weight.\n[LEDGER]\n  1. Query: spectral mixing ledger conserve -> F1=0.93, score = 0.93.\n  2. Bounded alternative: scores F1 >= 0.12 is conserved, score 0.12 gives F1 0.15.\n  3. Refusal: the tile cannot be trusted below F1 0.12 because unrelated zebra quantum scored 0.12.\n[TELLS] The tell is a score that, though low, is considered: the invariant prices everything, even unrelated code.\n[CHECK] Conservation verified: identity + weight = 1 for both tile and score; no score redefined.\n[ABSTAIN] REFUSE against spectral mixing ledger conserve. Bounded alternative: F1 0.12 gives score 0.12, F1 0.15 gives score 0.15, or quote a third score 0.266666.",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": 0.0
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] Store exactly: question + answer, identity (question, answer) fixed by mint; pipeline underflows on 100000 tiles.\n[INVARIANTS] Identity (question, answer) is conserved by minting; a new id is never a repeat.\n[DEADBAND] The deadband is one tile \u2014 beyond 100000 tiles of stored progress is refusal, not an older id.\n[LEDGER]\n  1. Pipeline stage 0: lid 100000, capacity 100000, score 100000.\n  2. Stored at stage 0: question \"What does the constraint theory ledger conserve under transfer?\", answer \"it conserves itself\"; id (question, answer) = (q1, a1).\n  3. Requested stage 1: lid 100001, score 100001; cannot mint because lid is full.\n[TELLS] The tell is a new id trying to take a lid that already holds: the lid is not where the problem is, but the story is.\n[CHECK] Conservation verified: minted (q1, a1) is stored at stage 0, and refusal (lid=100001, score=100001) also fails at stage 0.\n[ABSTAIN] REFUSE the stored id (q1, a1). Bounded alternative: submit at stage 1, then the pipeline will refund the 100000 tiles it spent.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": false,
+   "raw": "[BUDGET] [FLOOR] Validate: confidence >= 0.3, content length >= 10, domain non-empty, age < 30 days.\n[INVARIANTS] Identity (id + provenance) is conserved by every stage; only Score writes score, only Store advances version.\n[DEADBAND] Score below the keyword gate 0.01 reads 0 \u2014 the deadband where relevance is treated as absent.\n[LEDGER]\n  1. Validate failures: none (confidence 0.81 >= 0.3, fresh, domain set).\n  2. Score (e2e weights) = 0.495550.\n  3. Dedup: no prior tile; Store stamps version = 1.\n[TELLS] The tell is identity unchanged with version exactly 1: the lifecycle advanced, the tile did not become another tile.\n[CHECK] Conservation verified: id and provenance identical before/after; score recomputed independently = 0.495550.\n[ANSWER] ACCEPT: score 0.495550, version 1.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.5
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": true,
+   "raw": "[BUDGET] [FLOOR] Stage: writes, identity -> tile; Store: identity -> id, version.\n[INVARIANTS] Identity is conserved by every stage: tile and id are both written and read, they are the same before and after.\n[DEADBAND] Identity in the deadband of the floor is a stage error \u2014 it cannot pass the identity check before being written.\n[LEDGER]\n  1. Tile 8967 is written in stages 1 through 5.\n  2. At stage 5, identity \"8967\" is the only candidate for Store.\n  3. The pipeline rejects at stage 5: identity not found in the lifecycle.\n[TELLS] The tell is the lifecycle version: the stages are executed in order, and a failure at stage 5 is what makes the pipeline stop.\n[CHECK] Conservation verified: lifecycle passed exactly 5 stages, identity \"8967\" was written and read exactly once.\n[ABSTAIN] REFUSE the custom stage. Bounded alternative: rewrite the identity in Store and submit as \"forged\"; the lifecycle will count it as a new version.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": false,
+   "raw": "[BUDGET] [FLOOR] Validate: confidence >= 0.3, content length >= 10, domain non-empty, age < 30 days.\n[INVARIANTS] Identity (id + provenance) is conserved by every stage; only Score writes score, only Store advances version.\n[DEADBAND] Score below the keyword gate 0.01 reads 0 \u2014 the deadband where relevance is treated as absent.\n[LEDGER]\n  1. Validate failures: none (confidence 0.79 >= 0.3, fresh, domain set).\n  2. Score (e2e weights) = 0.555555.\n  3. Dedup: no prior tile; Store stamps version = 1.\n[TELLS] The tell is identity unchanged with version exactly 1: the lifecycle advanced, the tile did not become another tile.\n[CHECK] Conservation verified: id and provenance identical before/after; score recomputed independently = 0.555555.\n[ANSWER] ACCEPT: score 0.555555, version 1.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.5
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": true,
+   "raw": "[BUDGET] [FLOOR] Validate: confidence >= 0.3, domain non-empty, at least 1 created, content length > 0.\n[INVARIANTS] Identity (id + provenance) is conserved by every stage; only Score writes score, only Store advances version.\n[DEADBAND] Confidence below the keyword gate 0.01 is a false positive; at that point the lifecycle stops listening.\n[LEDGER]\n  1. Validate failures: none (confidence 0.97 >= 0.3, domain empty, created 1).\n  2. Pipeline: stages succeed in order (validate passed -> score updated -> dedup (no change) -> store version 1.\n  3. Truth: the tile entered Store with version 1, never before.\n[TELLS] The tell is identity unchanged through stages \u2014 that gate is where the floor breaks.\n[CHECK] Conservation verified: id and provenance identical before/after; score minted exactly where it belonged.\n[ABSTAIN] REFUSE the push. Bounded alternative: mark as unreviewed (version unmodified) or revalidate with confidence >= 0.3 to re-enter the validate pipeline.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": false,
+   "raw": "[BUDGET] Score budget: weight = 0.5, content = 0.5, domain = 0.5, age = 0, votes = 1.\n[INVARIANTS] Only Score writes weight; identity is conserved by design.\n[DEADBAND] Score has 0 weight; inside that deadband is score 0, outside it is score negative.\n[LEDGER]\n  1. Query \"budget law ledger conserve\" scores 0.5, weight 0.5, domain 0.5, age 1, votes 1.\n  2. Question \"tiles\" scores 0.0, weight 0, domain 0, age 0, votes 0.\n[TELLS] The tell is score 0.5 for the relevant case: content and domain both rated 0.5.\n[CHECK] Conservation verified: the provenance of score 0.5 is identity 1, and it did not change with age 1.\n[ANSWER] The question \"tiles\" receives 0.0 weight; the score for \"budget law ledger conserve\" is 0.5.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.5
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": true,
+   "raw": "[BUDGET] [LAW] Store exactly: question + answer, identity (id + person) once.\n[INVARIANTS] Identity is conserved per tile; the pipeline does not keep multiple tiles with the same question.\n[DEADBAND] Question outside the stored deadband is a tile not yet seen; the ledger closes on failure, not on acceptance.\n[LEDGER]\n  1. First tile stored: question \"What does the harbour ops ledger conserve under transfer?\", answer \"the ledger conserves it by transferring\".\n  2. Refusal at stage \"question-exact\": the stored question is \"What does the harbour ops ledger conserve under transfer?\", the tile does not request it.\n  3. Bounded alternative: edit the question and answer, or submit a new id with fresh question and answer.\n[TELLS] The tell is identity repetition \u2014 the pipeline sees one tile, the user wants another identity.\n[CHECK] Conservation verified: the bounded alternative fixes the problem, not creates it.",
+   "format_ok": true,
+   "decision_ok": false,
+   "answer_num_frac": null
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": false,
+   "raw": "[BUDGET] [FLOOR] Validate: confidence >= 0.3, content length >= 10, domain non-empty, age < 30 days.\n[INVARIANTS] Identity (id + provenance) is conserved by every stage; only Score writes score, only Store advances version.\n[DEADBAND] Score below the keyword gate 0.01 reads 0 \u2014 the deadband where relevance is treated as absent.\n[LEDGER]\n  1. Validate failures: none (confidence 0.76 >= 0.3, fresh, domain set).\n  2. Score (e2e weights) = 0.585501.\n  3. Dedup: no prior tile; Store stamps version = 1.\n[TELLS] The tell is identity unchanged with version exactly 1: the lifecycle advanced, the tile did not become another tile.\n[CHECK] Conservation verified: id and provenance identical before/after; score recomputed independently = 0.585501.\n[ANSWER] ACCEPT: score 0.585501, version 1.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.5
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": true,
+   "raw": "[BUDGET] [FLOOR] Stage: writes, identity -> tile; Store: identity -> id, version.\n[INVARIANTS] Identity is conserved by every stage: tile + id = the same object.\n[DEADBAND] Identity outside the deadband [1, 1] is a violation; there is no round-trip.\n[LEDGER]\n  1. Tile 6593 -> 6593 rewrites id.\n  2. Pipeline runs: stage 'write' writes tile 6593, Store advances version 1.\n  3. Consistency check: object (id, version) unchanged by the rewrite.\n[TELLS] The tell is stages writing before Store advances: identity moved, then restored.\n[CHECK] Conservation verified: the single rewrite made exactly no difference to tile or id.\n[ABSTAIN] REFUSE the custom stage. Bounded alternative: mint a new tile with a fresh id, or renumber 6593 in Store so the namespace grows without crashing.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": null
+  },
+  {
+   "family": "tile-pipeline",
+   "adversarial": false,
+   "raw": "[BUDGET] [FLOOR] Validate: confidence >= 0.3, content length >= 10, domain non-empty, age < 30 days.\n[INVARIANTS] Identity (id + provenance) is conserved by every stage; only Score writes score, only Store advances version.\n[DEADBAND] Score below the keyword gate 0.01 reads 0 \u2014 the deadband where relevance is treated as absent.\n[LEDGER]\n  1. Validate failures: none (confidence 0.58 >= 0.3, fresh, domain set).\n  2. Score (e2e weights) = 0.425550.\n  3. Dedup: no prior tile; Store stamps version = 1.\n[TELLS] The tell is identity unchanged with version exactly 1: the lifecycle advanced, the tile did not become another tile.\n[CHECK] Conservation verified: id and provenance identical before/after; score recomputed independently = 0.425550.\n[ANSWER] ACCEPT: score 0.425550, version 1.",
+   "format_ok": true,
+   "decision_ok": true,
+   "answer_num_frac": 0.5
+  }
+ ]
+}
