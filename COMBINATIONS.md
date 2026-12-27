@@ -75,7 +75,7 @@ tests against each original. Huffman is currently implemented three times
 (compress-huffman-rs, compression-algorithms, huffman-entropy) plus a
 ternary variant. Surface: 10 → 1 core + codec modules.
 
-## 3. Sheaf + spectral (17 crates) → `coboundary-core` — REINVENTION ★ built 2026-12-26
+## 3. Sheaf + spectral (17 crates) → one Laplacian core — REINVENTION
 
 Pieces: sheaf-{agents,coherence,cohomology,gossip,spectral},
 lau-sheaf-{cohomology,spectrum}, evolving/persistent-sheaf,
@@ -89,16 +89,7 @@ coherence, gossip, prosody become readings of the same spectrum.
 Note sheaf-spectral name already taken by a narrow piece — the reinvention
 needs a purpose name, not a topic name. Surface: 17 → 1 operator + readings.
 
-Built 2026-12-26: **coboundary-core 0.1.0** (crates.io, MIT, zero deps;
-github.com/SuperInstance/coboundary-core). Named for the equation
-L = δᵀδ. Graph/sheaf/connection as stalk choices of one Coboundary type;
-readings: kernel_dim (H⁰), energy ‖δx‖², spectrum/gap, heat/diffuse.
-Parity: path-256 gap 0.0001505963, cycle-256 0.0006023626, K128 exactly
-128; holonomy triangle (0.7 rad) ker 0, λ₁=0.054198. Proving ground on
-Thor + ProArt, identical checksum d1a7fc0eff7ac122 (docs/PROVING-GROUND.md
-in the repo). Originals untouched.
-
-## 4. FLUX ISA/VM (9 crates) → one VM, target profiles as features — REINVENTION
+## 4. FLUX ISA/VM (9 crates) → `flux-vm-core` — REINVENTION ★ built 2026-12-26
 
 Pieces: flux-isa, flux-isa-{edge,mini,std,thor}, flux-vm, flux-vm-v3,
 flux-vm-tests, fluxvm, cocapn-glue-core ("unifying all FLUX ISA packages" —
@@ -108,6 +99,19 @@ Goal: one bytecode, one VM core; mini/std/edge/thor are *profiles*
 (no_std, async, networking, HTTP) — cargo features, not repos. fluxvm
 (register-based) vs flux-vm (stack-based) is the one real fork to settle.
 Surface: 9 → 1 crate, 4 feature profiles, test vectors shared.
+
+Built: **flux-vm-core 0.1.0** (crates.io + SuperInstance/flux-vm-core).
+Stack won the fork (one canonical state; the Python register machine's
+40+2=42 is a parity test). One 50-opcode table (the originals disagreed:
+ADD = 0x01 mini / 0x10 edge-std-thor / 0x09 v3), one step function,
+profiles as capability tier + budgets (stack/cells/fuel/call/outputs),
+fuel conserved (`used + remaining = budget` — conservation #1 applied
+to the VM itself). `#![no_std]`, zero deps, NaN-never-passes semantics
+from edge. Networking/async/GPU stayed out by design: effects are
+recorded for the host, batch ops are CPU semantics. Parity: 10 tests
+from the originals' documented programs; identical checksums on
+ProArt x86_64 (556.8M instr/s) and Thor aarch64 (316.7M instr/s).
+See NOTES/2026-12-26-flux-vm-core.md.
 
 ## 5. plato-tile pipeline (25 crates) → one pipeline crate — GLUE→REINVENTION
 
