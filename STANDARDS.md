@@ -166,3 +166,69 @@ First application: `trit-algebra` 0.1.1 (2026-12-27) — textbook README,
 doctested examples, invariant tests for each stated theorem, `unwrap`-free
 library paths, checked (`Option`-returning) vector operations alongside
 the panicking ones.
+## AGENT-FACING DOCUMENTATION DOCTRINE (2026-12-27, Casey)
+
+Write for the minimal agent of the future: small context, no memory of
+this conversation, literal interpretation, arrives by search with a
+problem that is *close to* but maybe not exactly this component. The
+README/CONTRACT/catalog entry must route that agent correctly even when
+the answer is "not this one." Education is part of the deliverable:
+every entry teaches where it sits in the web of components, not only
+what it does in isolation. Interconnectedness is stated, never assumed
+to be inferred.
+
+Every README, CONTRACT, and catalog entry carries three routing
+sections (exact headings, so a minimal agent can find them by string
+match; merge into Interconnections only if the headings survive):
+
+1. **`## Not this? Look next`** — near-miss routing. For each plausible
+   wrong reason a reader arrived here, name the right component and the
+   *because*: "If you need X, not Y, use [crate](link) — it does X;
+   this crate refuses/does-not-do X." At least two near-misses where
+   they exist; if none exist, say so and name the nearest neighbour
+   anyway with the distinguishing test (input type, guarantee, cost).
+   A dead end with no signpost is a defect.
+2. **`## Goes with`** — companions and recipes. "What also goes with
+   this": upstream producers of its inputs, downstream consumers of
+   its outputs, and at least one concrete recipe (A → this → B) with
+   the shared type/format named at each handoff. Name exact types,
+   not vibes: `Vec<f64>` in, `Result<_, Error>` out, file format, units.
+3. **`## Help improve / expand`** — invitations sized for a minimal
+   agent. Open problems, extension points, and contribution hooks,
+   each scoped so one small agent can finish it in one sitting:
+   the file/function to touch, the invariant a test must pin, what
+   "done" looks like (command + expected result). An invitation that
+   needs the whole system in context is not an invitation.
+
+Words chosen for minimal-agent interpretation:
+
+- [ ] **Negative constraints first-class**: what it does NOT do, what
+  inputs it refuses, what guarantees it does NOT make — stated as
+  plainly as capabilities. A minimal agent over-generalises from
+  positive claims; the fence is the documentation.
+- [ ] **Exact signatures**: public functions/types quoted verbatim
+  (name, argument types, return type), units, indexing, sign and
+  normalisation conventions. No paraphrase of a signature.
+- [ ] **Refusal/error variants enumerated**: every `Err`/`None`/panic
+  path with the input condition that triggers it. "Returns an error
+  on bad input" is not documentation; the variant list is.
+- [ ] **No hype, no metaphor doing a definition's work.** Adjectives
+  like "powerful/fast/elegant" are deleted or replaced by a number.
+  Metaphor may follow a definition, never substitute for one.
+- [ ] **Every claim measured or cited**: command, input, device, date
+  for measurements; author/title/year for citations. Unmeasured
+  claims are labelled believed/unverified or deleted.
+- [ ] **Self-contained**: no "as discussed", no lane names, no dates
+  that only make sense tonight, no reference to a conversation the
+  reader cannot read. Links go to durable places (repo, registry,
+  docs.rs), never to chat.
+- [ ] **Routing is reciprocal**: if A says "not this, look at B",
+  B's entry acknowledges the traffic ("arriving from A because you
+  need X? start here"). One-way signposts rot; check the pair.
+- [ ] **Catalog mirrors it**: `INTERCONNECTIONS.md` carries near-miss
+  edges (A ⇢ B: "close but wrong when…") alongside handoff edges,
+  so the map answers "where next?" not only "what connects?".
+
+Test before shipping: hand the README alone to a cold reader (or a
+minimal agent) with a near-miss problem. Pass = it routes to the
+right component, or uses this one correctly, without asking a human.

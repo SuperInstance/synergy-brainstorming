@@ -55,3 +55,39 @@ symbolic-music-core. Shared-type cores now cover 6/10 combination families
 math-agent-core, symbolic-music-core). Plato bridges have not withered yet
 despite plato-tile-core: bridge count falling is the metric, diff against
 this snapshot next time. Detail: NOTES/2026-12-27-crew-b-combinations-7-8-10.md.
+
+## Near-miss edges (2026-12-27, agent-facing doctrine)
+
+"Close but wrong when…" — the routing a minimal agent needs when it
+arrives at the wrong component. Each edge is mirrored in both crates'
+README `## Not this? Look next` sections (STANDARDS.md doctrine).
+
+| Arrived at | Actually needs | Because |
+|---|---|---|
+| multivalued-logic | ternary-constraint | solving assignments over {-1,0,+1}, not truth tables |
+| multivalued-logic | discrete-bayes-rs | belief/posteriors, not truth values; Both ≠ P=0.5 |
+| ternary-constraint | multivalued-logic | meaning of AND/OR/NOT/NULL, not search |
+| anytime-valid | discrete-bayes-rs | posterior, not sequential test; e-value ≠ P(null) |
+| discrete-bayes-rs | anytime-valid | peeking/stopping-valid inference |
+| entropy-estimators | entropy-codec | compress/price codecs (R=L−H), not estimate H |
+| entropy-codec | entropy-estimators | bias-corrected H from samples, refusal n<5K |
+| certified-spectral-gap | spectral-cayley | Cayley generators + closed forms, not enclosures |
+| spectral-cayley | certified-spectral-gap | certified λ₂ enclosure + Cheeger, cannot-certify |
+| certified-spectral-gap / spectral-cayley | coboundary-core | sheaf/connection L=δᵀδ, heat flow, ker L |
+| coboundary-core | conservation-core | ledger/budget/drift audit, not the operator |
+| conservation-core | si-gradient-flow | optimise under Σxᵢ=C, not audit it |
+| si-gradient-flow | conservation-core | audit the conserved total, not descend |
+| deadband-primitive | anytime-valid | hypothesis/drift test, not movement gating |
+| gaussian-eisenstein | pslq-stern-brocot | rational approx / integer relations, not ℤ[i]/ℤ[ω] factoring |
+| pslq-stern-brocot | gaussian-eisenstein | exact factor certificates, not approximation |
+| flux-vm-core | flux-algebra | music PLR algebra — prefix collision, not the VM |
+| plato-tile-core | tile-refiner | raw intake/dedup/TF-IDF feeder, not lifecycle stages |
+
+Companion recipes (A → this → B) live in each crate's `## Goes with`;
+improvement invitations sized for one minimal agent live in
+`## Help improve / expand`. Retrofitted 2026-12-27: multivalued-logic,
+anytime-valid, gaussian-eisenstein, pslq-stern-brocot,
+entropy-estimators, certified-spectral-gap, deadband-primitive,
+discrete-bayes-rs, spectral-cayley, ternary-constraint,
+si-gradient-flow, conservation-core, entropy-codec, coboundary-core,
+flux-vm-core, plato-tile-core.
