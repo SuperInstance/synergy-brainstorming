@@ -52,9 +52,9 @@ plato freeze (89) evidently counted unpublished repos.
 | Family | Total (freeze) | Done | Remaining |
 |---|---:|---:|---:|
 | ternary | 84 | 0 | 84 |
-| lau | 99 | 8 | 91 |
-| plato | 60 | 7 | 53 |
-| flux | 35 | 6 | 29 |
+| lau | 99 | 16 | 83 |
+| plato | 61 | 14 | 47 |
+| flux | 35 | 12 | 23 |
 | conservation | 28 | 2 | 26 |
 | si- | 12 | 3 | 9 |
 | spectral- | 8 | 0 | 8 |
@@ -97,6 +97,30 @@ done; they are recorded in the ledger without changing the family table.
 | 2026-12-27 | flux-compass | 0.1.1 | flux | lane B lpf3 |
 | 2026-12-27 | flux-energy | 0.1.1 | flux | lane B lpf3 |
 | 2026-12-27 | flux-trust | 0.2.1 | flux | lane B lpf3 |
+
+| 2026-12-27 | lau-algebraic-topology | 0.1.1 | lau | lane A lpf6 |
+| 2026-12-27 | lau-lie-algebra | 0.1.1 | lau | lane A lpf6 |
+| 2026-12-27 | lau-network-science | 0.1.1 | lau | lane A lpf6 |
+| 2026-12-27 | lau-stochastic-processes | 0.1.1 | lau | lane A lpf6 |
+| 2026-12-27 | lau-graph-theory | 0.1.1 | lau | lane A lpf6 |
+| 2026-12-27 | lau-closure | 0.1.1 | lau | lane A lpf6 |
+| 2026-12-27 | plato-tile-core | 0.1.5 | plato | lane A lpf6 |
+| 2026-12-27 | plato-tile-cache | 0.1.2 | plato | lane A lpf6 |
+| 2026-12-27 | plato-tile-dedup | 2.1.1 | plato | lane A lpf6 |
+| 2026-12-27 | plato-tile-priority | 0.1.1 | plato | lane A lpf6 |
+| 2026-12-27 | plato-threshold | 0.1.1 | plato | lane A lpf6 |
+| 2026-12-27 | flux-vm-core | 0.1.5 | flux | lane A lpf6 |
+| 2026-12-27 | flux-autoscale | 0.1.1 | flux | lane A lpf6 |
+| 2026-12-27 | flux-ephemeral | 0.1.1 | flux | lane A lpf6 |
+| 2026-12-27 | flux-keeper | 0.2.1 | flux | lane A lpf6 |
+
+Note (2026-12-27, lane A lpf6): table recount by crates.io API (name prefix +
+SuperInstance repository) at slice start: lau 99 published, plato 61, flux 35;
+done before this slice lau 10 / plato 9 / flux 8 (flux-census 0.1.1 failed
+sequencer publish, 413 Payload Too Large, not counted). Table above is
+recount-based after this slice; earlier ledger rows for lpf2 remain in
+sibling lanes' records. Errors corrected this slice are listed in
+NOTES/2026-12-27-textbook-slice6-lane-a.md.
 
 ## Method note
 
