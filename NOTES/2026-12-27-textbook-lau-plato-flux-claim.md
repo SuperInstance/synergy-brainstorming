@@ -18,3 +18,16 @@ workspace); flux-vm root manifest says 0.1.0 vs registry 0.2.0.
 Swapped slice to single-crate repos: lau-category-theory,
 lau-information-geometry, plato-deploy-policy, plato-kernel,
 flux-lucid, flux-ast. First three claims released.
+
+Done ~04:10 AKST: all six textbook passes pushed (flux-ast via PR #3,
+protected master), patch-bumped, gates clean. Corrections: flux-ast
+generators claim removed (no generator/evaluator/serialisation in
+crate), delegate/co-iterate leaf+severity invisibility pinned,
+license/repository metadata fixed; plato-deploy-policy relevance has
+no floor ((0.9,0.9,0.2) Monitored); flux-lucid Apache badge vs MIT,
+memory_stats can exceed baseline (312 vs 288 bits); lau-info-geometry
+verify_hessian_metric is PD-only, Christoffel indexing stated;
+lau-category-theory truncated API dump replaced, compose order
+(f ∘ g) corrected; plato-kernel bin-only/no-docs.rs and denylist
+semantics stated. Bumps enqueued with Lane A sequencer; DOCS-COVERAGE
+recount lau 99 / plato 60 / flux 35 published.
