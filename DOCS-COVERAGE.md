@@ -52,9 +52,9 @@ plato freeze (89) evidently counted unpublished repos.
 | Family | Total (freeze) | Done | Remaining |
 |---|---:|---:|---:|
 | ternary | 84 | 0 | 84 |
-| lau | 99 | 16 | 83 |
-| plato | 61 | 14 | 47 |
-| flux | 35 | 12 | 23 |
+| lau | 99 | 22 | 77 |
+| plato | 61 | 19 | 42 |
+| flux | 35 | 16 | 19 |
 | conservation | 28 | 2 | 26 |
 | si- | 12 | 3 | 9 |
 | spectral- | 8 | 0 | 8 |
@@ -121,6 +121,22 @@ sequencer publish, 413 Payload Too Large, not counted). Table above is
 recount-based after this slice; earlier ledger rows for lpf2 remain in
 sibling lanes' records. Errors corrected this slice are listed in
 NOTES/2026-12-27-textbook-slice6-lane-a.md.
+
+| 2026-12-27 | lau-algebraic-geometry | 0.2.2 | lau | textbook-lpf7 |
+| 2026-12-27 | lau-hodge-theory | 0.2.2 | lau | textbook-lpf7 |
+| 2026-12-27 | lau-morse-theory | 0.2.1 | lau | textbook-lpf7 |
+| 2026-12-27 | lau-differential-topology | 0.1.1 | lau | textbook-lpf7 |
+| 2026-12-27 | lau-symplectic-topology | 0.1.1 | lau | textbook-lpf7 |
+| 2026-12-27 | lau-tropical-geometry | 0.1.1 | lau | textbook-lpf7 |
+| 2026-12-27 | plato-tile-batch | 0.1.1 | plato | textbook-lpf7 |
+| 2026-12-27 | plato-tile-cascade | 0.1.1 | plato | textbook-lpf7 |
+| 2026-12-27 | plato-tile-encoder | 0.1.1 | plato | textbook-lpf7 |
+| 2026-12-27 | plato-tile-split | 0.2.1 | plato | textbook-lpf7 |
+| 2026-12-27 | plato-filter | 0.2.1 | plato | textbook-lpf7 |
+| 2026-12-27 | flux-fracture | 0.2.2 | flux | textbook-lpf7 |
+| 2026-12-27 | flux-stigmergy | 0.2.1 | flux | textbook-lpf7 |
+| 2026-12-27 | flux-dream-cycle | 0.1.1 | flux | textbook-lpf7 |
+| 2026-12-27 | flux-telepathy | 0.2.1 | flux | textbook-lpf7 |
 
 ## Method note
 
