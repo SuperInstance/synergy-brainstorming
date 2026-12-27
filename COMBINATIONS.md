@@ -75,7 +75,7 @@ tests against each original. Huffman is currently implemented three times
 (compress-huffman-rs, compression-algorithms, huffman-entropy) plus a
 ternary variant. Surface: 10 → 1 core + codec modules.
 
-## 3. Sheaf + spectral (17 crates) → one Laplacian core — REINVENTION
+## 3. Sheaf + spectral (17 crates) → `coboundary-core` — REINVENTION ★ built 2026-12-26
 
 Pieces: sheaf-{agents,coherence,cohomology,gossip,spectral},
 lau-sheaf-{cohomology,spectrum}, evolving/persistent-sheaf,
@@ -88,6 +88,15 @@ Laplacian → spectrum → diffusion), stalks as a type parameter; cohomology,
 coherence, gossip, prosody become readings of the same spectrum.
 Note sheaf-spectral name already taken by a narrow piece — the reinvention
 needs a purpose name, not a topic name. Surface: 17 → 1 operator + readings.
+
+Built 2026-12-26: **coboundary-core 0.1.0** (crates.io, MIT, zero deps;
+github.com/SuperInstance/coboundary-core). Named for the equation
+L = δᵀδ. Graph/sheaf/connection as stalk choices of one Coboundary type;
+readings: kernel_dim (H⁰), energy ‖δx‖², spectrum/gap, heat/diffuse.
+Parity: path-256 gap 0.0001505963, cycle-256 0.0006023626, K128 exactly
+128; holonomy triangle (0.7 rad) ker 0, λ₁=0.054198. Proving ground on
+Thor + ProArt, identical checksum d1a7fc0eff7ac122 (docs/PROVING-GROUND.md
+in the repo). Originals untouched.
 
 ## 4. FLUX ISA/VM (9 crates) → one VM, target profiles as features — REINVENTION
 
