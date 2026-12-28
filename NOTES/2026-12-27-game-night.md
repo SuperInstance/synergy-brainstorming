@@ -302,6 +302,36 @@ GM synthesis (the filed prediction set, branch-attached per §5):
   design sections (§5–§7) written to the refined shape.
 - The real Q2 run was NOT performed by this lane. Scoring waits on it (§6).
 
+## 12. ADDENDUM — INTERCONNECTIONS PANEL SYNTHESIS (2026-12-27, later)
+
+A six-seat creative panel (Seed-pro ×2, Hy4, MiMo, Seed-code, DeepSeek
+adversarial; ≈$0.074) ideated on how Game Night connects to the ledger,
+Plato, tiny companions, Jacquard, the Paper-12 referee, the refusal stream,
+and persistent worlds. Full synthesis:
+`2026-12-27-game-night-interconnections.md`. Headlines this spec must answer:
+
+- Strongest mechanisms proposed: (S1) three-way write separation over the
+  tree (game writes predictions, real-day runner writes scoring, estimator
+  writes only its own view) with provenance-typed records throughout;
+  (S2) capability cells + content-addressed dependency hashes (including
+  approach-path and behaviour-epoch) with drift-based — never age-based —
+  cache invalidation; (S3) per-branch `t_minus_game` from the same companion
+  code path, branches pruned when it drops below one tick; (S4) slant
+  quarantine — slanted nodes are structure-only, never training data, with a
+  ≤20% budget and referee-list targeting; (S5) a referee-held circuit
+  breaker (anytime-valid, per cell, refusal-delta as earliest trigger) AND a
+  referee-held prediction-blind control lane (≥10% of dispatches).
+- Most dangerous failure mode found: the SELF-FULFILLING REHEARSAL — the
+  crew reads the tree, reality adapts to the prediction, the estimator
+  learns the crew's response instead of the work, and every metric improves
+  while prediction quality rots. Its only detector is the blind control
+  lane in S5, which §6 currently lacks.
+- Eight open questions for this spec are filed as Q1–Q8 in the synthesis
+  note (scoring of censored siblings; tree-store ownership; slant budget
+  and audit; control lane; breaker ownership; known-unsoundness list;
+  persistence depth; game-refusal weighting). §6's success metric is
+  specifically challenged by Q4.
+
 *End of spec. A seat that has read this file has everything it needs to play,
 GM, or score a Game Night session. If it doesn't, amend the file — that is
 what the file is for.*
