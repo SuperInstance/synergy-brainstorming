@@ -9,7 +9,7 @@ description = "Compile+run harness: one bin per RECIPES/*.md example, verbatim."
 [dependencies]
 agent-perception = { git = "https://github.com/SuperInstance/agent-perception" } # 0.1.0, pending-registry
 bearing-uncertainty = "0.1.0"
-certified-spectral-gap = { git = "https://github.com/SuperInstance/certified-spectral-gap" } # 0.1.1, pending-registry
+spectral-gap-cert = { git = "https://github.com/SuperInstance/spectral-gap-cert" } # 0.1.2, pending-registry
 conservation-core = "0.1.3"
 deadband-filter = "0.1.0"
 deadband-primitive = { git = "https://github.com/SuperInstance/deadband-primitive" } # 0.1.1, pending-registry

@@ -13,7 +13,7 @@ deps pinned by `Cargo.lock` revs. 15/15 compile, 15/15 run, exit 0.
 | 03-peek-proof-monitoring | ok | ok | `true discoveries >= 2, FDP <= Some(0.333…)`; `ok stopped=Some((16, 17))` |
 | 04-exact-compression-telemetry | ok | ok | `ok sent=[10.0, 10.9, 12.0]`, Huffman round-trip asserted |
 | 05-conservation-audit-pipeline | ok | ok | `ok gap=0.009631 fuel_left=50` |
-| 06-spectral-gap-certificate-check | ok | ok | `certified=true lambda2 in (0.04894348370484633, 0.04894348370484654)` |
+| 06-spectral-gap-certificate-check | ok | ok | `certified=true lambda2 in [0.048943,0.048943] cheeger=0.100 (spectral-gap-cert, re-verified scratch)` |
 | 07-exact-rotation-tracking | ok | ok | `ok angle=2.273037 steps=100000 rebases=2622` |
 | 08-snap-sampled-sensor-loop | ok | ok | `ok snapped=9 sent=9` |
 | 09-splat-mass-budget-pruning | ok | ok | `ok keep=[0, 3] updates=[0, 3, 1]` |
@@ -28,7 +28,7 @@ Deficits / honest notes:
 - Pending-registry (repo exists, not on crates.io at check 2026-12-27):
   deadband-primitive, invariant-flow, evolving-state-ledger, escrow-budget,
   escrow-crdt, e-process, seqe-guard, proof-carrying-decision,
-  harmonic-entropy, entropy-estimators, certified-spectral-gap,
+  harmonic-entropy, entropy-estimators, spectral-gap-cert,
   sensor-geometry, splat-lattice, gaussian-eisenstein, agent-perception,
   obstruction-consensus. No blueprint name needed substitution — all exist.
 - Published at verify time: conservation-core 0.1.3, entropy-codec 0.1.3,
